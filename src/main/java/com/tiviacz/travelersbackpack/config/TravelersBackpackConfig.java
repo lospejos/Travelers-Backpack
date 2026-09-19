@@ -687,6 +687,7 @@ public class TravelersBackpackConfig {
     public static class Common {
         public final ModConfigSpec.BooleanValue enableLoot;
         public final ModConfigSpec.BooleanValue enableVillagerTrade;
+        public final ModConfigSpec.BooleanValue pickupToBackpackWhenInventoryFull;
 
         Common(ModConfigSpec.Builder builder) {
             builder.comment("Common config settings")
@@ -699,6 +700,10 @@ public class TravelersBackpackConfig {
             enableVillagerTrade = builder
                     .comment("Enables trade for Villager Backpack in Librarian villager trades")
                     .define("enableVillagerTrade", true);
+
+                pickupToBackpackWhenInventoryFull = builder
+                        .comment("Picked up items that do not fit in the player's inventory go into the equipped backpack. Pickup upgrade filters are ignored, Void upgrade still applies")
+                        .define("pickupToBackpackWhenInventoryFull", false);
 
             builder.pop();
         }
