@@ -45,7 +45,7 @@ public class SupporterBadgeModel {
     private void translateAndRotate(PoseStack poseStack) {
         poseStack.translate(this.x / 16.0f, this.y / 16.0f, this.z / 16.0f);
         if(this.xRot != 0.0f || this.yRot != 0.0f || this.zRot != 0.0f) {
-            poseStack.mulPose(new Quaternionf().rotationZYX(this.zRot, this.yRot, this.xRot));
+            poseStack.rotate(new Quaternionf().rotationZYX(this.zRot, this.yRot, this.xRot));
         }
         if(this.xScale != 1.0f || this.yScale != 1.0f || this.zScale != 1.0f) {
             poseStack.scale(this.xScale, this.yScale, this.zScale);
@@ -61,7 +61,7 @@ public class SupporterBadgeModel {
         //X - Left/Right
         //Z - Up/Down
         poseStack.translate(0.05, 0.23, 0.405);
-        poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
+        poseStack.rotateDegrees(Axis.XP, 90.0F);
         poseStack.scale(0.3F, 0.3F, 0.3F);
 
         renderModel(poseStack, collector, starModel, packedLightIn);

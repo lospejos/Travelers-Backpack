@@ -1,6 +1,5 @@
 {
   "type": "travelersbackpack:backpack_shaped",
-  "category": "misc",
   "key": {
     "A": "minecraft:ender_eye",
     "B": "minecraft:end_stone",

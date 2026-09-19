@@ -22,7 +22,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLMouse;
 
 import java.util.List;
 
@@ -50,7 +50,7 @@ public class ToolsScreen extends Screen {
     protected void init() {
         super.init();
         Pair<Integer, Integer> scaled = getScaledWindow(false);
-        GLFW.glfwSetCursorPos(Minecraft.getInstance().getWindow().handle(), scaled.getFirst(), scaled.getSecond());
+        SDLMouse.SDL_WarpMouseInWindow(Minecraft.getInstance().getWindow().handle(), scaled.getFirst(), scaled.getSecond());
     }
 
     @Override

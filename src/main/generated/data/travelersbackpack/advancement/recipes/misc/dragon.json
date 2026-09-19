@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:dragon"
+        "recipes": "travelersbackpack:dragon"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

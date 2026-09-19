@@ -21,7 +21,7 @@ public record ClientboundUpdateRecipePacket(ItemStack output) implements CustomP
 
     public static void handle(ClientboundUpdateRecipePacket message, ClientPlayNetworking.Context ctx) {
         ctx.client().execute(() -> {
-            if(Minecraft.getInstance().screen instanceof BackpackScreen screen) {
+            if(Minecraft.getInstance().gui.screen() instanceof BackpackScreen screen) {
                 screen.getMenu().getWrapper().getUpgradeManager().getUpgrade(CraftingUpgrade.class).ifPresent(upgrade -> upgrade.resultSlots.setItem(0, message.output()));
             }
         });

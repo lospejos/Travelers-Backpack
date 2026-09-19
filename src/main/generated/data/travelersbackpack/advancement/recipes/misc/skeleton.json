@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:skeleton"
+        "recipes": "travelersbackpack:skeleton"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:hay_smithing"
+        "recipes": "travelersbackpack:hay_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

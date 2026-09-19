@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:snow"
+        "recipes": "travelersbackpack:snow"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

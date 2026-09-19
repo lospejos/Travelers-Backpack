@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:lime_sleeping_bag"
+        "recipes": "travelersbackpack:lime_sleeping_bag"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

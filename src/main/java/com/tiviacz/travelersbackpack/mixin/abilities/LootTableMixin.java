@@ -26,7 +26,7 @@ public class LootTableMixin {
     public void setTarget(LootContext context, CallbackInfoReturnable<ObjectArrayList<ItemStack>> cir) {
         ObjectArrayList<ItemStack> generatedLoot = cir.getReturnValue();
 
-        BlockState blockState = context.getOptionalParameter(LootContextParams.BLOCK_STATE);
+        BlockState blockState = context.getOptional(LootContextParams.BLOCK_STATE);
         boolean grassVariant = false;
 
         if(blockState == null) {
@@ -44,7 +44,7 @@ public class LootTableMixin {
         }
 
         boolean modifiedLoot = false;
-        Entity entity = context.getOptionalParameter(LootContextParams.THIS_ENTITY);
+        Entity entity = context.getOptional(LootContextParams.THIS_ENTITY);
         if(entity instanceof Player player && BackpackAbilities.ABILITIES.checkBackpack(player, ModItems.HAY_TRAVELERS_BACKPACK)) {
             if(grassVariant) {
                 if(context.getRandom().nextFloat() < 0.15F) {

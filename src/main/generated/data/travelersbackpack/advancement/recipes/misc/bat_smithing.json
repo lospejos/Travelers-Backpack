@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:bat_smithing"
+        "recipes": "travelersbackpack:bat_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:pumpkin"
+        "recipes": "travelersbackpack:pumpkin"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

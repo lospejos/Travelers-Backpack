@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:bookshelf"
+        "recipes": "travelersbackpack:bookshelf"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

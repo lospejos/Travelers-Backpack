@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:standard_dyed"
+        "recipes": "travelersbackpack:standard_dyed"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

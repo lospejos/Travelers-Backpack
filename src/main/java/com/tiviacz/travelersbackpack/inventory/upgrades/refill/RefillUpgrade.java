@@ -1,5 +1,6 @@
 package com.tiviacz.travelersbackpack.inventory.upgrades.refill;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.mojang.datafixers.util.Pair;
 import com.tiviacz.travelersbackpack.client.screens.BackpackScreen;
 import com.tiviacz.travelersbackpack.client.screens.widgets.UpgradeWidgetBase;
@@ -100,7 +101,7 @@ public class RefillUpgrade extends UpgradeBase<RefillUpgrade> implements IEnable
         }
 
         if(getUpgradeManager().getWrapper().getScreenID() == Reference.BLOCK_ENTITY_SCREEN_ID) {
-            level.getEntities(EntityType.PLAYER, new AABB(pos).inflate(REFILL_RANGE), p -> true).forEach(this::tryRefillItems);
+            level.getEntities(EntityTypes.PLAYER, new AABB(pos).inflate(REFILL_RANGE), p -> true).forEach(this::tryRefillItems);
         } else {
             tryRefillItems(player);
         }

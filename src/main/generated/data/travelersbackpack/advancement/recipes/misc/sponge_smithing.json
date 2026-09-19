@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:sponge_smithing"
+        "recipes": "travelersbackpack:sponge_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

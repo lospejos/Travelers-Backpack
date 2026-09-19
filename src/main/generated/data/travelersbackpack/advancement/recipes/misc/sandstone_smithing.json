@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:sandstone_smithing"
+        "recipes": "travelersbackpack:sandstone_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

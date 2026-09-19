@@ -1,6 +1,5 @@
 {
   "type": "travelersbackpack:backpack_shaped",
-  "category": "misc",
   "key": {
     "A": "minecraft:white_wool",
     "B": "minecraft:mutton",

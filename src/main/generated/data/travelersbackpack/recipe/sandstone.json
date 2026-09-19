@@ -1,6 +1,5 @@
 {
   "type": "travelersbackpack:backpack_shaped",
-  "category": "misc",
   "key": {
     "A": "minecraft:sandstone",
     "B": "minecraft:chiseled_sandstone",

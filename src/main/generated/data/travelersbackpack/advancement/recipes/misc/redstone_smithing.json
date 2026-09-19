@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:redstone_smithing"
+        "recipes": "travelersbackpack:redstone_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

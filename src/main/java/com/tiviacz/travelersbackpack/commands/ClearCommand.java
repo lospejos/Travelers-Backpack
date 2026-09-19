@@ -1,5 +1,6 @@
 package com.tiviacz.travelersbackpack.commands;
 
+import net.minecraft.util.Prediction;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.tiviacz.travelersbackpack.TravelersBackpack;
@@ -37,7 +38,7 @@ public class ClearCommand {
 
             AttachmentUtils.getAttachment(player).ifPresent(data -> {
                 if(!player.addItem(data.getBackpack().copy())) {
-                    player.drop(data.getBackpack().copy(), true);
+                    player.drop(data.getBackpack().copy(), true, Prediction.SERVER_ONLY);
                 }
                 data.equipBackpack(ItemStack.EMPTY, player);
                 data.synchronise(player);
@@ -57,7 +58,7 @@ public class ClearCommand {
             AttachmentUtils.getAttachment(player).ifPresent(data -> {
                 ItemStack stack = data.getBackpack().copy();
                 if(!player.addItem(stack.copy())) {
-                    player.drop(stack.copy(), true);
+                    player.drop(stack.copy(), true, Prediction.SERVER_ONLY);
                 }
                 int tier = stack.getOrDefault(ModDataComponents.TIER, 0);
                 ItemStack clearedStack = stack.getItem().getDefaultInstance();

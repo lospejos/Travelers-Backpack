@@ -1,6 +1,5 @@
 {
   "type": "travelersbackpack:backpack_shaped",
-  "category": "misc",
   "key": {
     "A": "#c:gems/quartz",
     "B": "#c:crops/nether_wart",

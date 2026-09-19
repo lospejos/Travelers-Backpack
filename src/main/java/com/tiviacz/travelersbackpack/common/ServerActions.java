@@ -1,5 +1,6 @@
 package com.tiviacz.travelersbackpack.common;
 
+import net.minecraft.util.Prediction;
 import com.tiviacz.travelersbackpack.advancements.ActionTypeTrigger;
 import com.tiviacz.travelersbackpack.attachment.AttachmentUtils;
 import com.tiviacz.travelersbackpack.blockentity.BackpackBlockEntity;
@@ -188,7 +189,7 @@ public class ServerActions {
         }
 
         if(index != -1) {
-            player.getInventory().placeItemBackInInventory(backpack);
+            player.getInventory().placeItemBackInInventory(backpack, Prediction.SERVER_ONLY);
         } else {
             if(player instanceof ServerPlayer serverPlayer) {
                 serverPlayer.sendSystemMessage(Component.translatable(Reference.NO_SPACE));
@@ -319,7 +320,7 @@ public class ServerActions {
                 upgrade.ifPresent(upgradeBase -> upgradeBase.onUpgradeRemoved(upgradeStack, player));
 
                 if(!player.getInventory().add(upgradeStack)) {
-                    player.drop(upgradeStack, true);
+                    player.drop(upgradeStack, true, Prediction.SERVER_ONLY);
                 }
                 wrapper.saveHandler.run();
             }
@@ -379,7 +380,7 @@ public class ServerActions {
         if(isShiftPressed) {
             if(player.containerMenu instanceof BackpackBaseMenu menu) {
                 ItemStack sleepingBag = BackpackBlockEntity.getProperSleepingBag(menu.getWrapper().getSleepingBagColor()).getBlock().asItem().getDefaultInstance();
-                player.getInventory().placeItemBackInInventory(sleepingBag);
+                player.getInventory().placeItemBackInInventory(sleepingBag, Prediction.SERVER_ONLY);
                 menu.getWrapper().setSleepingBagColor(-1);
                 if(menu.getWrapper().getScreenID() == Reference.BLOCK_ENTITY_SCREEN_ID && level.getBlockEntity(menu.getWrapper().getBackpackPos()) instanceof BackpackBlockEntity backpackBlockEntity) {
                     backpackBlockEntity.removeSleepingBag(level, backpackBlockEntity.getBlockDirection());
@@ -407,7 +408,12 @@ public class ServerActions {
 
             if(!level.isClientSide()) {
                 if(player instanceof ServerPlayer serverPlayer) {
-                    player.startSleepInBed(pos.relative(player.getDirection())).ifLeft(bedSleepingProblem -> {
+                    BlockPos bedPos = pos.relative(player.getDirection());
+                    BlockState bedState = level.getBlockState(bedPos);
+                    if(!(bedState.getBlock() instanceof SleepingBagBlock bedBlock)) {
+                        return;
+                    }
+                    player.startSleepInBed(bedBlock, bedState, bedBlock.getBedRule(level, bedPos), bedPos).ifLeft(bedSleepingProblem -> {
                         if(bedSleepingProblem.message() != null) {
                             player.sendOverlayMessage(bedSleepingProblem.message());
                             if(level.getBlockState(sleepingBagPos1).getBlock() instanceof SleepingBagBlock) {
@@ -441,7 +447,7 @@ public class ServerActions {
     }
 
     public static boolean placeAndUseSleepingBag(Player player, BlockPos sleepingBagPos1, BlockPos sleepingBagPos2, BlockPos pos, Level level, Direction direction) {
-        if(!player.onGround() || level.getBlockState(sleepingBagPos1.below()).isAir() || level.getBlockState(sleepingBagPos1.below()).getBlock() instanceof LiquidBlock || level.environmentAttributes().getValue(EnvironmentAttributes.BED_RULE, pos).explodes()) {
+        if(!player.onGround() || level.getBlockState(sleepingBagPos1.below()).isAir() || level.getBlockState(sleepingBagPos1.below()).getBlock() instanceof LiquidBlock || level.environmentAttributes().getValue(EnvironmentAttributes.BED_RULE, pos).destroyOnUse()) {
             return false;
         }
         ItemStack backpack = AttachmentUtils.getWearingBackpack(player);

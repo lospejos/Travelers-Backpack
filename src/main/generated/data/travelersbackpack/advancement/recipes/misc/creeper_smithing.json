@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:creeper_smithing"
+        "recipes": "travelersbackpack:creeper_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

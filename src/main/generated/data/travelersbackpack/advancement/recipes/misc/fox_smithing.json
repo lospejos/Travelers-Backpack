@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:fox_smithing"
+        "recipes": "travelersbackpack:fox_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

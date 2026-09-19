@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:gold_smithing"
+        "recipes": "travelersbackpack:gold_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

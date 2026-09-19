@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "A": "minecraft:lava_bucket",
     "B": "travelersbackpack:blank_upgrade",

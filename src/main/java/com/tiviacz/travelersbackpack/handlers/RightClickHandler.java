@@ -1,5 +1,6 @@
 package com.tiviacz.travelersbackpack.handlers;
 
+import net.minecraft.world.item.component.SwingAnimation;
 import com.tiviacz.travelersbackpack.TravelersBackpack;
 import com.tiviacz.travelersbackpack.advancements.ActionTypeTrigger;
 import com.tiviacz.travelersbackpack.attachment.AttachmentUtils;
@@ -62,7 +63,7 @@ public class RightClickHandler {
 
                         if(!quickPickupFlag && backpackStack.getItem() instanceof TravelersBackpackItem item) {
                             if(item.place(new BlockPlaceContext(context)) == (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.SUCCESS_SERVER)) {
-                                player.swing(hand, true);
+                                player.swing(hand, SwingAnimation.DEFAULT, true);
                                 if(!level.isClientSide()) {
                                     AttachmentUtils.getAttachment(player).ifPresent(data -> {
                                         data.remove(player);

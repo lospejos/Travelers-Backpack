@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:melon_smithing"
+        "recipes": "travelersbackpack:melon_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

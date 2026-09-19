@@ -1,6 +1,5 @@
 {
   "type": "travelersbackpack:backpack_shaped",
-  "category": "misc",
   "key": {
     "A": "minecraft:spider_eye",
     "B": "minecraft:string",

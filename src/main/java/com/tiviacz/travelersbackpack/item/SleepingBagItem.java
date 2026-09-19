@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.Block;
 
 import java.util.function.Consumer;
 
-public class SleepingBagItem extends BedItem {
+public class SleepingBagItem extends BlockItem {
     public SleepingBagItem(Block block, Properties properties) {
         super(block, properties.useBlockDescriptionPrefix());
     }

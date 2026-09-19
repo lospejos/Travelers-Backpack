@@ -1,5 +1,6 @@
 package com.tiviacz.travelersbackpack.commands;
 
+import net.minecraft.util.Prediction;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -54,7 +55,7 @@ public class RestoreCommand {
             return 0;
         }
         if(!player.getInventory().add(backpack)) {
-            player.drop(backpack, false);
+            player.drop(backpack, false, Prediction.SERVER_ONLY);
         }
         source.sendSuccess(() -> Component.literal("Successfully restored " + player.getDisplayName().getString() + "'s backpack"), true);
         return 1;

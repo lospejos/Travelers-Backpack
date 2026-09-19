@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:bookshelf_smithing"
+        "recipes": "travelersbackpack:bookshelf_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

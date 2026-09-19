@@ -1,6 +1,5 @@
 {
   "type": "travelersbackpack:backpack_shaped",
-  "category": "misc",
   "key": {
     "A": "minecraft:sweet_berries",
     "B": "travelersbackpack:standard"

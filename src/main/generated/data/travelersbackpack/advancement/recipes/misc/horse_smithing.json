@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:horse_smithing"
+        "recipes": "travelersbackpack:horse_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

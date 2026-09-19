@@ -152,8 +152,10 @@ public class BackpackDynamicModel implements UnbakedModel, ResolvableModel {
                         sprite,
                         quad.materialInfo().layer(),
                         quad.materialInfo().itemRenderType(),
+                        quad.materialInfo().itemGlintRenderType(),
+                        quad.materialInfo().itemGlintSpecialRenderType(),
                         quad.materialInfo().tintIndex(),
-                        quad.materialInfo().shade(),
+                        quad.materialInfo().shadeDirectionOverride(),
                         quad.materialInfo().lightEmission()
                 );
 
@@ -229,7 +231,7 @@ public class BackpackDynamicModel implements UnbakedModel, ResolvableModel {
             long packedUV2 = UVPair.pack(u1, v1);
             long packedUV3 = UVPair.pack(u1, v0);
 
-            BakedQuad.MaterialInfo info = new BakedQuad.MaterialInfo(sprite, ChunkSectionLayer.CUTOUT, Sheets.cutoutBlockItemSheet(), tintIndex, true, 0);
+            BakedQuad.MaterialInfo info = new BakedQuad.MaterialInfo(sprite, ChunkSectionLayer.CUTOUT, Sheets.cutoutBlockItemSheet(), Sheets.cutoutBlockItemGlintSheet(), Sheets.cutoutBlockItemGlintSpecialSheet(), tintIndex, null, 0);
             return new BakedQuad(pos0, pos1, pos2, pos3, packedUV0, packedUV1, packedUV2, packedUV3, face, info);
         }
 

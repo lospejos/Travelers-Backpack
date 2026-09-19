@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:backpack_tank"
+        "recipes": "travelersbackpack:backpack_tank"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

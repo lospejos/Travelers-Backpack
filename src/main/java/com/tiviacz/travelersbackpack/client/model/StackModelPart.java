@@ -56,11 +56,11 @@ public class StackModelPart extends BackpackModelPart {
         if(!toolUpper.isEmpty()) {
             poseStack.pushPose();
 
-            poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+            poseStack.rotateDegrees(Axis.ZP, 180.0F);
 
             poseStack.translate(0.04D, 0.075D, 0.17D);
-            poseStack.mulPose(Axis.ZP.rotationDegrees(45F));
-            poseStack.mulPose(Axis.XP.rotationDegrees(180F));
+            poseStack.rotateDegrees(Axis.ZP, 45F);
+            poseStack.rotateDegrees(Axis.XP, 180F);
             poseStack.scale(0.50F, 0.50F, 0.50F);
 
             resolver.updateForTopItem(upper, toolUpper, getDisplayContext(toolUpper), null, null, 0);
@@ -72,11 +72,11 @@ public class StackModelPart extends BackpackModelPart {
         if(!toolLower.isEmpty()) {
             poseStack.pushPose();
 
-            poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+            poseStack.rotateDegrees(Axis.ZP, 180.0F);
 
             poseStack.translate(-0.25, 0.75, -0.025);
-            poseStack.mulPose(Axis.YP.rotationDegrees(90F));
-            poseStack.mulPose(Axis.ZP.rotationDegrees(45F));
+            poseStack.rotateDegrees(Axis.YP, 90F);
+            poseStack.rotateDegrees(Axis.ZP, 45F);
             poseStack.scale(0.50F, 0.50F, 0.50F);
 
             resolver.updateForTopItem(lower, toolLower, getDisplayContext(toolLower), null, null, 0);

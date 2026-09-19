@@ -20,6 +20,7 @@ import net.minecraft.client.resources.model.ResolvedModel;
 import net.minecraft.client.resources.model.cuboid.ItemTransform;
 import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.client.resources.model.geometry.ItemQuads;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ItemOwner;
@@ -127,9 +128,10 @@ public class BackpackItemModel implements ItemModel {
         List<BakedQuad> quads = baseModel.getQuads();
         renderLayer.setParticleMaterial(baseModel.particleMaterial());
         renderLayer.setItemTransform(ITEM_TRANSFORMS.getTransform(displayContext));
-        renderLayer.prepareQuadList().addAll(quads);
+        ItemQuads itemQuads = ItemQuads.split(quads);
+        renderLayer.setQuads(itemQuads);
         SpecialRenderer specialRenderer = new SpecialRenderer();
-        specialRenderer.setModelRenderParameters(renderLayer.tintLayers() == null ? ItemStackRenderState.LayerRenderState.EMPTY_TINTS : renderLayer.tintLayers().toIntArray(), quads);
+        specialRenderer.setModelRenderParameters(renderLayer.tintLayers() == null ? ItemStackRenderState.LayerRenderState.EMPTY_TINTS : renderLayer.tintLayers().toIntArray(), itemQuads);
 
         renderLayer.setupSpecialModel(specialRenderer, specialRenderer.extractArgument(stack));
     }
@@ -192,9 +194,9 @@ public class BackpackItemModel implements ItemModel {
 
     public static class SpecialRenderer implements NoDataSpecialModelRenderer {
         private int[] tintLayers;
-        private List<BakedQuad> baseModel;
+        private ItemQuads baseModel;
 
-        public void setModelRenderParameters(int[] tintLayers, List<BakedQuad> baseModel) {
+        public void setModelRenderParameters(int[] tintLayers, ItemQuads baseModel) {
             this.tintLayers = tintLayers;
             this.baseModel = baseModel;
         }

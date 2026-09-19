@@ -1,6 +1,5 @@
 {
   "type": "travelersbackpack:backpack_shaped",
-  "category": "misc",
   "key": {
     "A": "#c:gems/emerald",
     "B": "travelersbackpack:standard"

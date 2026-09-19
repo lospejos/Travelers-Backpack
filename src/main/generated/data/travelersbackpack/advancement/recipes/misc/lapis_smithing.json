@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:lapis_smithing"
+        "recipes": "travelersbackpack:lapis_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

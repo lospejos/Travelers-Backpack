@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.entity.monster.skeleton.Skeleton;
 import net.minecraft.world.entity.monster.skeleton.WitherSkeleton;
@@ -34,7 +34,7 @@ public class HumoanoidMobRenderer {
             injectedReusedState.setName(player.getGameProfile().name());
         }
 
-        if(entity instanceof Zombie || entity instanceof Skeleton || entity instanceof EnderMan || entity instanceof WitherSkeleton || entity instanceof Piglin) {
+        if(entity instanceof Zombie || entity instanceof Skeleton || entity instanceof Enderman || entity instanceof WitherSkeleton || entity instanceof Piglin) {
             if(reusedState instanceof HumanoidRenderStateBackpackInject injectedReusedState) {
                 ItemStack backpack = entity.getItemBySlot(EquipmentSlot.CHEST);
                 if(backpack.getItem() instanceof TravelersBackpackItem) {

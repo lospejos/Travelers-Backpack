@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:iron_tier_upgrade"
+        "recipes": "travelersbackpack:iron_tier_upgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

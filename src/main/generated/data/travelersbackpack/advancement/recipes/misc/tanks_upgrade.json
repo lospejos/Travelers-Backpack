@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:tanks_upgrade"
+        "recipes": "travelersbackpack:tanks_upgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -37,9 +37,9 @@ dependencies {
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
 	//Forge Config Api Port
-	implementation("maven.modrinth:forge-config-api-port:RXbL43Lt")
-	api 'com.electronwill.night-config:core:3.8.1'
-	api 'com.electronwill.night-config:toml:3.8.1'
+	implementation("maven.modrinth:forge-config-api-port:c1wkPZ5n")
+	api 'com.electronwill.night-config:core:3.9.0'
+	api 'com.electronwill.night-config:toml:3.9.0'
 
 	//Cardinal Components
 	//runtimeOnly("dev.onyxstudios.cardinal-components-api:cardinal-components-base:${project.cca_version}")
@@ -55,26 +55,26 @@ dependencies {
 	//OPTIONAL
 
 	//LambDynamicLights
-	compileOnly("dev.lambdaurora.lambdynamiclights:lambdynamiclights-api:4.10.2+26.1.2")
-	localRuntime("dev.lambdaurora.lambdynamiclights:lambdynamiclights-runtime:4.10.2+26.1.2")
+	compileOnly("dev.lambdaurora.lambdynamiclights:lambdynamiclights-api:4.13.0+26.3")
+	localRuntime("dev.lambdaurora.lambdynamiclights:lambdynamiclights-runtime:4.13.0+26.3")
 
 	//Crafting Tweaks
-	compileOnly("maven.modrinth:balm:I9GF44A2")
-	compileOnly("maven.modrinth:crafting-tweaks:ZlYheOfe")
+	compileOnly("maven.modrinth:balm:fPwhz0pb")
+	compileOnly("maven.modrinth:crafting-tweaks:EYGdRTcA")
 	//modApi("net.blay09.mods:kuma-api-fabric:21.10.5+1.21.10")
 
 	//Trash Slot
-	implementation("maven.modrinth:trashslot:QRkC87Rb")
-	implementation("maven.modrinth:balm:CXPaGqRl")
+	implementation("maven.modrinth:trashslot:aq0EjIas")
+	implementation("maven.modrinth:balm:fPwhz0pb")
 
 	//ModMenu
-	implementation("maven.modrinth:modmenu:jvjwXH6l")
+	implementation("maven.modrinth:modmenu:lcxkZSq6")
 
 	//VinURL
 	compileOnly("maven.modrinth:vinurl:myqNwplT")
 
 	//Trinkets
-	implementation "maven.modrinth:trinkets-updated:ObfwZi0X"
+	implementation "maven.modrinth:trinkets-updated:GjCPLWaf"
 
 	//Accessories
 	//compileOnly("io.wispforest:accessories-fabric:${project.accessories_version}")
@@ -87,7 +87,7 @@ dependencies {
     //compileOnly("me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}") //Not Updated
 
 	//JEI
-	implementation ("maven.modrinth:jei:cHJ1j59c")
+	implementation ("maven.modrinth:jei:jlAcayIK")
 
 	//Polymorph
 	//compileOnly("maven.modrinth:polymorph:j4jPy88h")
@@ -99,7 +99,7 @@ dependencies {
 	//compileOnly("dev.emi:emi-fabric:${project.emi_version}")
 
 	//Universal Graves
-    compileOnly("maven.modrinth:universal-graves:rZHOziFD")
+    compileOnly("maven.modrinth:universal-graves:r9hY06vQ")
 
 	//Mouse Tweaks
 	//compileOnly "curse.maven:mouse-tweaks-60089:5437294"
@@ -109,7 +109,7 @@ dependencies {
 	//compileOnly("curse.maven:glitchcore-955399:5483774")
 
 	//Gravestones
-	compileOnly("maven.modrinth:pneumono_gravestones:40yhXn3d")
+	compileOnly("maven.modrinth:pneumono_gravestones:aveMt5IP")
 	//compileOnly("maven.modrinth:pneumono_core:Y03YVYzM")
 }
 

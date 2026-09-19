@@ -26,7 +26,7 @@ public class BackpackModel extends BackpackModelPart {
         //Y - Front/Back
         //X - Left/Right
         //Z - Up/Down
-        poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+        poseStack.rotateDegrees(Axis.ZP, 180.0F);
         poseStack.translate(0, -0.145, 0.35);
         poseStack.scale(1.03F, 1.03F, 1.03F);
 

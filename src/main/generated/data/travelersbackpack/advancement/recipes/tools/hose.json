@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:hose"
+        "recipes": "travelersbackpack:hose"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

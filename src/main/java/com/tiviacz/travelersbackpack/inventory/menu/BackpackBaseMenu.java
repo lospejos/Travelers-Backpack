@@ -1,5 +1,6 @@
 package com.tiviacz.travelersbackpack.inventory.menu;
 
+import net.minecraft.util.Prediction;
 import com.mojang.datafixers.util.Pair;
 import com.tiviacz.travelersbackpack.TravelersBackpack;
 import com.tiviacz.travelersbackpack.init.ModDataComponents;
@@ -710,12 +711,12 @@ public class BackpackBaseMenu extends AbstractBackpackMenu {
                 ItemStack stack = handler.getStackInSlot(index).copy();
                 handler.setStackInSlot(index, ItemStack.EMPTY);
 
-                player.drop(stack, false);
+                player.drop(stack, false, Prediction.PREDICTED);
                 return false;
             } else {
                 ItemStack stack = handler.getStackInSlot(index);
                 handler.setStackInSlot(index, ItemStack.EMPTY);
-                player.getInventory().placeItemBackInInventory(stack);
+                player.getInventory().placeItemBackInInventory(stack, Prediction.PREDICTED);
                 return true;
             }
         }

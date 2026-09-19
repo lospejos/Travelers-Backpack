@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:blank_upgrade"
+        "recipes": "travelersbackpack:blank_upgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

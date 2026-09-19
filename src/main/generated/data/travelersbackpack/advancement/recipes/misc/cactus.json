@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:cactus"
+        "recipes": "travelersbackpack:cactus"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

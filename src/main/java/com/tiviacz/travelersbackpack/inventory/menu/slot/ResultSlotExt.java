@@ -1,5 +1,6 @@
 package com.tiviacz.travelersbackpack.inventory.menu.slot;
 
+import net.minecraft.util.Prediction;
 import com.tiviacz.travelersbackpack.inventory.BackpackWrapper;
 import com.tiviacz.travelersbackpack.inventory.upgrades.crafting.CraftingContainerImproved;
 import net.minecraft.core.NonNullList;
@@ -98,7 +99,7 @@ public class ResultSlotExt extends ResultSlot {
                             remainder.grow(current.getCount());
                             this.craftSlots.setItem(realIdx, remainder);
                         } else if(!this.player.getInventory().add(remainder)) {
-                            this.player.drop(remainder, false);
+                            this.player.drop(remainder, false, Prediction.PREDICTED);
                         }
                     }
                 }

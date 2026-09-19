@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:wolf"
+        "recipes": "travelersbackpack:wolf"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

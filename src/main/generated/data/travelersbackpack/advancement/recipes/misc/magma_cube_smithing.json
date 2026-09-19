@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:magma_cube_smithing"
+        "recipes": "travelersbackpack:magma_cube_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

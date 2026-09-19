@@ -1,6 +1,5 @@
 {
   "type": "travelersbackpack:backpack_shaped",
-  "category": "misc",
   "key": {
     "A": "#c:crops/wheat",
     "B": "travelersbackpack:standard"

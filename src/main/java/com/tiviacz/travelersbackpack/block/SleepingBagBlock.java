@@ -25,6 +25,7 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -47,7 +48,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.stream.Stream;
 
-public class SleepingBagBlock extends BedBlock {
+public class SleepingBagBlock extends BedBlock implements EntityBlock {
     public static final EnumProperty<BedPart> PART = BlockStateProperties.BED_PART;
     public static final BooleanProperty OCCUPIED = BlockStateProperties.OCCUPIED;
     public static final BooleanProperty CAN_DROP = BlockStateProperties.CONDITIONAL;
@@ -74,7 +75,7 @@ public class SleepingBagBlock extends BedBlock {
     ).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get();
 
     public SleepingBagBlock(DyeColor color, Properties properties) {
-        super(color, properties.forceSolidOn());
+        super(color, properties.forceSolidOn().bounceRestitution(0.33F));
         this.registerDefaultState(this.stateDefinition.any().setValue(PART, BedPart.FOOT).setValue(OCCUPIED, Boolean.FALSE).setValue(CAN_DROP, Boolean.TRUE));
     }
 
@@ -104,8 +105,8 @@ public class SleepingBagBlock extends BedBlock {
                 }
             }
 
-            BedRule bedRule = pLevel.environmentAttributes().getValue(EnvironmentAttributes.BED_RULE, pPos);
-            if(bedRule.explodes()) {
+            BedRule bedRule = this.getBedRule(pLevel, pPos);
+            if(bedRule.destroyOnUse()) {
                 pLevel.removeBlock(pPos, false);
                 BlockPos blockpos = pPos.relative(pState.getValue(FACING).getOpposite());
                 if(pLevel.getBlockState(blockpos).is(this)) {
@@ -129,7 +130,7 @@ public class SleepingBagBlock extends BedBlock {
                         serverPlayer.setRespawnPosition(new ServerPlayer.RespawnConfig(LevelData.RespawnData.of(pLevel.dimension(), pPos, serverPlayer.getYRot(), serverPlayer.getXRot()), true), true);
                     }
                 }
-                pPlayer.startSleepInBed(pPos).ifLeft(p_49477_ -> {
+                pPlayer.startSleepInBed(this, pState, bedRule, pPos).ifLeft(p_49477_ -> {
                     if(p_49477_.message() != null) {
                         pPlayer.sendOverlayMessage(p_49477_.message());
                     }
@@ -152,23 +153,6 @@ public class SleepingBagBlock extends BedBlock {
     @Override
     public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, double factor) {
         super.fallOn(level, state, pos, entity, factor * 0.75D);
-    }
-
-    @Override
-    public void updateEntityMovementAfterFallOn(BlockGetter getter, Entity entity) {
-        if(entity.isSuppressingBounce()) {
-            super.updateEntityMovementAfterFallOn(getter, entity);
-        } else {
-            this.bounceUp(entity);
-        }
-    }
-
-    private void bounceUp(Entity entity) {
-        Vec3 var2 = entity.getDeltaMovement();
-        if(var2.y < 0.0D) {
-            double var3 = entity instanceof LivingEntity ? 1.0D : 0.8D;
-            entity.setDeltaMovement(var2.x, -var2.y * 0.3300000262260437D * var3, var2.z);
-        }
     }
 
     @Override

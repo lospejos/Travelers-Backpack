@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "A": "#c:dusts/redstone",
     "B": "travelersbackpack:blank_upgrade",

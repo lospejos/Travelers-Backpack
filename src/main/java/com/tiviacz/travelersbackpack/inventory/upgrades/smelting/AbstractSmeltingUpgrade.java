@@ -1,5 +1,12 @@
 package com.tiviacz.travelersbackpack.inventory.upgrades.smelting;
 
+import java.util.Optional;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CookingFuel;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootContext;
 import com.mojang.datafixers.util.Pair;
 import com.tiviacz.travelersbackpack.client.screens.BackpackScreen;
 import com.tiviacz.travelersbackpack.client.screens.widgets.WidgetBase;
@@ -320,8 +327,9 @@ public class AbstractSmeltingUpgrade<T> extends UpgradeBase<T> implements IEnabl
     }
 
     protected int getFabricBurnDuration(ItemStack fuel) {
-        if(this.level.get().fuelValues().isFuel(fuel)) {
-            return this.level.get().fuelValues().burnDuration(fuel);
+        if(this.level.get() instanceof ServerLevel serverLevel) {
+            LootContext context = new LootContext.Builder(new LootParams.Builder(serverLevel).create(LootContextParamSets.EMPTY)).create(Optional.empty());
+            return ResolvableInt.getFromItem(fuel, DataComponents.COOKING_FUEL, CookingFuel::burnTime, context, 0);
         }
         return 0;
     }

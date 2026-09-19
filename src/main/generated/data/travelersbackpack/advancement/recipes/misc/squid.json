@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:squid"
+        "recipes": "travelersbackpack:squid"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

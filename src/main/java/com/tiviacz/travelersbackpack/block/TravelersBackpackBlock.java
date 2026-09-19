@@ -26,7 +26,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.Tuple;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
@@ -65,7 +64,7 @@ public class TravelersBackpackBlock extends Block implements EntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     public TravelersBackpackBlock(Properties builder) {
-        super(builder.strength(1.0F, Float.MAX_VALUE).forceSolidOn().pushReaction(PushReaction.DESTROY));
+        super(builder.strength(1.0F, Float.MAX_VALUE).forceSolidOn().pushReaction(PushReaction.POPPED));
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
@@ -268,15 +267,17 @@ public class TravelersBackpackBlock extends Block implements EntityBlock {
         }
     }
 
+    private record Node(BlockPos pos, int dist) {}
+
     private boolean removeWaterBreadthFirstSearch(Level level, BlockPos pos, TanksUpgrade tanksUpgrade) {
-        Queue<Tuple<BlockPos, Integer>> queue = Lists.newLinkedList();
-        queue.add(new Tuple<>(pos, 0));
+        Queue<Node> queue = Lists.newLinkedList();
+        queue.add(new Node(pos, 0));
         int i = 0;
 
         while(!queue.isEmpty()) {
-            Tuple<BlockPos, Integer> tuple = queue.poll();
-            BlockPos blockpos = tuple.getA();
-            int j = tuple.getB();
+            Node tuple = queue.poll();
+            BlockPos blockpos = tuple.pos();
+            int j = tuple.dist();
 
             for(Direction direction : Direction.values()) {
                 BlockPos blockpos1 = blockpos.relative(direction);
@@ -293,13 +294,13 @@ public class TravelersBackpackBlock extends Block implements EntityBlock {
                             }
                         }
                         if(j < 6) {
-                            queue.add(new Tuple<>(blockpos1, j + 1));
+                            queue.add(new Node(blockpos1, j + 1));
                         }
                     } else if(blockstate.getBlock() instanceof LiquidBlock) {
                         level.setBlock(blockpos1, Blocks.AIR.defaultBlockState(), 3);
                         ++i;
                         if(j < 6) {
-                            queue.add(new Tuple<>(blockpos1, j + 1));
+                            queue.add(new Node(blockpos1, j + 1));
                         }
                     } else {
 
@@ -312,7 +313,7 @@ public class TravelersBackpackBlock extends Block implements EntityBlock {
                         level.setBlock(blockpos1, Blocks.AIR.defaultBlockState(), 3);
                         ++i;
                         if(j < 6) {
-                            queue.add(new Tuple<>(blockpos1, j + 1));
+                            queue.add(new Node(blockpos1, j + 1));
                         }
                     }
                 }

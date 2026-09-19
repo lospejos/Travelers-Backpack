@@ -1,5 +1,6 @@
 package com.tiviacz.travelersbackpack.compat.lambdynamiclight;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.tiviacz.travelersbackpack.TravelersBackpack;
 import dev.lambdaurora.lambdynlights.api.DynamicLightsContext;
 import dev.lambdaurora.lambdynlights.api.DynamicLightsInitializer;
@@ -12,6 +13,6 @@ public class BackpackDynamicLight implements DynamicLightsInitializer {
 
     @Override
     public void onInitializeDynamicLights(DynamicLightsContext context) {
-        context.entityLightSourceManager().onRegisterEvent().register(registerContext -> registerContext.register(EntityType.PLAYER, BackpackEntityLuminance.INSTANCE));
+        context.entityLightSourceManager().onRegisterEvent().register(registerContext -> registerContext.register(EntityTypes.PLAYER, BackpackEntityLuminance.INSTANCE));
     }
 }

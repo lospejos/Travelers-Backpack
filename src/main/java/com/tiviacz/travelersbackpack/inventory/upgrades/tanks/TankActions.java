@@ -1,5 +1,6 @@
 package com.tiviacz.travelersbackpack.inventory.upgrades.tanks;
 
+import net.minecraft.util.Prediction;
 import com.tiviacz.travelersbackpack.init.ModFluids;
 import com.tiviacz.travelersbackpack.inventory.BackpackWrapper;
 import com.tiviacz.travelersbackpack.inventory.FluidTank;
@@ -49,7 +50,7 @@ public class TankActions {
                         long result = FluidUtil.tryFillBucketAtCursor(tank, wrapper.getBackpackTankCapacity(), fluidStorage, true);
                         if(result > 0) {
                             if(carriedCopy.getCount() > 0) {
-                                player.getInventory().placeItemBackInInventory(fullBucket.getDefaultInstance());
+                                player.getInventory().placeItemBackInInventory(fullBucket.getDefaultInstance(), Prediction.PREDICTED);
                                 menu.setCarried(carriedCopy);
                             } else {
                                 menu.setCarried(fullBucket.getDefaultInstance());
@@ -114,7 +115,7 @@ public class TankActions {
             carriedCopy.setCount(count - 1);
             tank.drain(FluidConstants.BOTTLE, false);
             if(carriedCopy.getCount() > 0) {
-                player.getInventory().placeItemBackInInventory(filledPotion);
+                player.getInventory().placeItemBackInInventory(filledPotion, Prediction.PREDICTED);
                 return carriedCopy;
             } else {
                 return filledPotion;

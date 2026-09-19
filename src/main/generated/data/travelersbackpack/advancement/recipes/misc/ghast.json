@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:ghast"
+        "recipes": "travelersbackpack:ghast"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

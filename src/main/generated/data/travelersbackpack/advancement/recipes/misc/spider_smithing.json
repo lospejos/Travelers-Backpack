@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:spider_smithing"
+        "recipes": "travelersbackpack:spider_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

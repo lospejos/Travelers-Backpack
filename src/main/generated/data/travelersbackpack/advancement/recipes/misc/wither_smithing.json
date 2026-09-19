@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:wither_smithing"
+        "recipes": "travelersbackpack:wither_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

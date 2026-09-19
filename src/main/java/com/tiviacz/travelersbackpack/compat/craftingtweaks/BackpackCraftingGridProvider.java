@@ -1,5 +1,6 @@
 package com.tiviacz.travelersbackpack.compat.craftingtweaks;
 
+import net.minecraft.util.Prediction;
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.HashMultiset;
 import com.google.common.collect.Multiset;
@@ -68,7 +69,7 @@ public class BackpackCraftingGridProvider implements CraftingGridProvider {
                     player.getInventory().add(returnStack);
                     craftMatrix.setItem(slotIndex, returnStack.getCount() == 0 ? ItemStack.EMPTY : returnStack);
                     if(returnStack.getCount() > 0 && forced) {
-                        player.drop(returnStack, false);
+                        player.drop(returnStack, false, Prediction.PREDICTED);
                         craftMatrix.setItem(slotIndex, ItemStack.EMPTY);
                     }
                 }

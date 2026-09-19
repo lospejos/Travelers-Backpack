@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:blast_furnace_upgrade"
+        "recipes": "travelersbackpack:blast_furnace_upgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

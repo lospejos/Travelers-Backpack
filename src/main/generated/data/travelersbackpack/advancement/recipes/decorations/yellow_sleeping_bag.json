@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:yellow_sleeping_bag"
+        "recipes": "travelersbackpack:yellow_sleeping_bag"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

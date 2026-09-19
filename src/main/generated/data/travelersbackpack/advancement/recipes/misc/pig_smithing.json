@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:pig_smithing"
+        "recipes": "travelersbackpack:pig_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

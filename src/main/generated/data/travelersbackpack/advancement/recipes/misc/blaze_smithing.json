@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:blaze_smithing"
+        "recipes": "travelersbackpack:blaze_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

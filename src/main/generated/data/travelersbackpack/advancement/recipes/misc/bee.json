@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:bee"
+        "recipes": "travelersbackpack:bee"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

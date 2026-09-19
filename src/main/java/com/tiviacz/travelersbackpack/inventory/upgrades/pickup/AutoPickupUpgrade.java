@@ -1,5 +1,6 @@
 package com.tiviacz.travelersbackpack.inventory.upgrades.pickup;
 
+import net.minecraft.world.entity.EntityTypes;
 import com.tiviacz.travelersbackpack.client.screens.BackpackScreen;
 import com.tiviacz.travelersbackpack.client.screens.widgets.WidgetBase;
 import com.tiviacz.travelersbackpack.config.TravelersBackpackConfig;
@@ -71,7 +72,7 @@ public class AutoPickupUpgrade extends FilterUpgradeBase<AutoPickupUpgrade, Auto
         }
 
         //Collect items
-        level.getEntities(EntityType.ITEM, new AABB(pos).inflate(PICKUP_RANGE), item -> this.canPickup(item.getItem())).forEach(item -> tryPickup(item, level, pos));
+        level.getEntities(EntityTypes.ITEM, new AABB(pos).inflate(PICKUP_RANGE), item -> this.canPickup(item.getItem())).forEach(item -> tryPickup(item, level, pos));
 
         if(!hasCooldown() || getCooldown() != getTickRate()) {
             setCooldown(getTickRate());

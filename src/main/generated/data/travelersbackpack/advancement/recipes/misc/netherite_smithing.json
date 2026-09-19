@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:netherite_smithing"
+        "recipes": "travelersbackpack:netherite_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

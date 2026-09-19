@@ -127,7 +127,7 @@ public class JukeboxWidget extends UpgradeWidgetBase<JukeboxUpgrade> {
 
         //Minecraft.getInstance().getSoundManager().stop();
         Minecraft.getInstance().getSoundManager().queueTickingSound(new MovingSound(entity, jukeboxSong.soundEvent().value()));
-        Minecraft.getInstance().gui.setNowPlaying(jukeboxSong.description());
+        Minecraft.getInstance().gui.hud.setNowPlaying(jukeboxSong.description());
     }
 
     @Environment(EnvType.CLIENT)

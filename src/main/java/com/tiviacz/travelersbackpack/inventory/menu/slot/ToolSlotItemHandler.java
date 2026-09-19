@@ -53,8 +53,7 @@ public class ToolSlotItemHandler extends SlotItemHandler {
         if(stack.has(DataComponents.TOOL) || stack.has(DataComponents.WEAPON)) return true;
 
         //Vanilla tools
-        if(stack.getItem() instanceof HoeItem ||
-                stack.getItem() instanceof FishingRodItem ||
+        if(stack.getItem() instanceof FishingRodItem ||
                 stack.getItem() instanceof ShearsItem ||
                 stack.getItem() instanceof FlintAndSteelItem ||
                 stack.getItem() instanceof ProjectileWeaponItem ||

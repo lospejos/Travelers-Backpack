@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:villager_smithing"
+        "recipes": "travelersbackpack:villager_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:quartz"
+        "recipes": "travelersbackpack:quartz"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

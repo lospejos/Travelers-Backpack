@@ -1,5 +1,7 @@
 package com.tiviacz.travelersbackpack.inventory.upgrades.feeding;
 
+import net.minecraft.util.Prediction;
+import net.minecraft.world.entity.EntityTypes;
 import com.tiviacz.travelersbackpack.client.screens.BackpackScreen;
 import com.tiviacz.travelersbackpack.client.screens.widgets.WidgetBase;
 import com.tiviacz.travelersbackpack.config.TravelersBackpackConfig;
@@ -112,7 +114,7 @@ public class FeedingUpgrade extends FilterUpgradeBase<FeedingUpgrade, FeedingFil
         if(getUpgradeManager().getWrapper().getScreenID() == Reference.BLOCK_ENTITY_SCREEN_ID) {
             AtomicBoolean stillHungryPlayer = new AtomicBoolean(false);
             this.particlePos = pos;
-            level.getEntities(EntityType.PLAYER, new AABB(pos).inflate(FEEDING_RANGE), p -> true).forEach(p -> stillHungryPlayer.set(stillHungryPlayer.get() || feedPlayerAndGetHungry(p, level)));
+            level.getEntities(EntityTypes.PLAYER, new AABB(pos).inflate(FEEDING_RANGE), p -> true).forEach(p -> stillHungryPlayer.set(stillHungryPlayer.get() || feedPlayerAndGetHungry(p, level)));
             stillHungry = stillHungryPlayer.get();
             this.particlePos = null;
         } else {
@@ -164,7 +166,7 @@ public class FeedingUpgrade extends FilterUpgradeBase<FeedingUpgrade, FeedingFil
                 if(!resultItem.isEmpty()) {
                     ItemStack insertResult = InventoryHelper.addItemStackToHandler(backpackStorage, resultItem, false);
                     if(!insertResult.isEmpty()) {
-                        player.drop(insertResult, true);
+                        player.drop(insertResult, true, Prediction.SERVER_ONLY);
                     }
                 }
                 if(this.particlePos != null) {
