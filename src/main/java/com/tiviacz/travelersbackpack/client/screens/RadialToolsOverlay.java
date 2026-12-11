@@ -11,7 +11,7 @@ import com.tiviacz.travelersbackpack.item.HoseItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -58,7 +58,7 @@ public final class RadialToolsOverlay {
         double opacity = Math.min(t, TravelersBackpackConfig.CLIENT.toolsOverlay.opacity.get());
 
         int i = ARGB.white((float)opacity);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TOOLS_OVERLAY, x, y, 0, 0, 256, 256, 256, 256, 256, 256, i);
+        guiGraphics.blit(GuiPipeline.TEXTURED, TOOLS_OVERLAY, x, y, 0, 0, 256, 256, 256, 256, 256, 256, i);
 
         int result;
 

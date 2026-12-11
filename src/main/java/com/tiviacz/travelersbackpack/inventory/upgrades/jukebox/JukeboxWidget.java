@@ -17,7 +17,7 @@ import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvent;
@@ -42,10 +42,10 @@ public class JukeboxWidget extends UpgradeWidgetBase<JukeboxUpgrade> {
 
         if(isTabOpened()) {
             if(isMouseOverPlayButton(mouseX, mouseY)) {
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.ICONS, pos.x() + playButton.pos().x(), pos.y() + playButton.pos().y(), 24, 18, playButton.size().x(), playButton.size().y(), 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.ICONS, pos.x() + playButton.pos().x(), pos.y() + playButton.pos().y(), 24, 18, playButton.size().x(), playButton.size().y(), 256, 256);
             }
             if(isMouseOverStopButton(mouseX, mouseY)) {
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.ICONS, pos.x() + stopButton.pos().x(), pos.y() + stopButton.pos().y(), 24, 18, stopButton.size().x(), stopButton.size().y(), 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.ICONS, pos.x() + stopButton.pos().x(), pos.y() + stopButton.pos().y(), 24, 18, stopButton.size().x(), stopButton.size().y(), 256, 256);
             }
         }
     }
@@ -56,7 +56,7 @@ public class JukeboxWidget extends UpgradeWidgetBase<JukeboxUpgrade> {
 
         if(isTabOpened()) {
             if(this.upgrade.isPlayingRecord()) {
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.ICONS, pos.x() + 6, pos.y() + 22, 24, 36, 18, 18, 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.ICONS, pos.x() + 6, pos.y() + 22, 24, 36, 18, 18, 256, 256);
             }
         }
     }

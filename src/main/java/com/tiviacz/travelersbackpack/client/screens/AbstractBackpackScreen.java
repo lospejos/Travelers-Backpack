@@ -12,7 +12,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -158,9 +158,9 @@ public abstract class AbstractBackpackScreen<T extends AbstractBackpackMenu> ext
 
     public void renderInventoryBackground(GuiGraphicsExtractor guiGraphics, int x, int y, Identifier texture, int xSize, int slotsHeight) {
         int halfSlotHeight = slotsHeight / 2;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, xSize, TOP_BAR_OFFSET + halfSlotHeight, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, xSize, TOP_BAR_OFFSET + halfSlotHeight, 256, 256);
         int playerInventoryHeight = 98;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y + TOP_BAR_OFFSET + halfSlotHeight, 0, 256 - (playerInventoryHeight + halfSlotHeight), xSize, playerInventoryHeight + halfSlotHeight, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, x, y + TOP_BAR_OFFSET + halfSlotHeight, 0, 256 - (playerInventoryHeight + halfSlotHeight), xSize, playerInventoryHeight + halfSlotHeight, 256, 256);
     }
 
     public void renderSlots(GuiGraphicsExtractor guiGraphics, int x, int y, int slotCount) {
@@ -175,19 +175,19 @@ public abstract class AbstractBackpackScreen<T extends AbstractBackpackMenu> ext
         }
 
         //Full Rows
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SLOTS, x, y, 0, 0, getSlotsInRow() * 18, fullRows * 18, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, SLOTS, x, y, 0, 0, getSlotsInRow() * 18, fullRows * 18, 256, 256);
         if(fullRows > 9) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SLOTS, x, y + (9 * 18), 0, 0, getSlotsInRow() * 18, (fullRows - 9) * 18, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, SLOTS, x, y + (9 * 18), 0, 0, getSlotsInRow() * 18, (fullRows - 9) * 18, 256, 256);
         }
 
         //Last Row
         if(lastSlotRow > 0) {
             if(this.isScrollable) {
                 if(this.scrollAmount == getMaxScrollAmount()) {
-                    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SLOTS, x, y + fullRows * 18, 0, fullRows * 18, lastSlotRow * 18, 18, 256, 256);
+                    guiGraphics.blit(GuiPipeline.TEXTURED, SLOTS, x, y + fullRows * 18, 0, fullRows * 18, lastSlotRow * 18, 18, 256, 256);
                 }
             } else {
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, SLOTS, x, y + fullRows * 18, 0, 0, lastSlotRow * 18, 18, 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, SLOTS, x, y + fullRows * 18, 0, 0, lastSlotRow * 18, 18, 256, 256);
             }
         }
     }
@@ -197,7 +197,7 @@ public abstract class AbstractBackpackScreen<T extends AbstractBackpackMenu> ext
             if(menu.getSlot(menu.disabledSlotIndex) instanceof DisabledSlot slot) {
                 int x = leftPos + slot.x;
                 int y = topPos + slot.y;
-                guiGraphics.fill(RenderPipelines.GUI, x, y, x + 16, y + 16, (0xFF << 24) | (0x68 << 16) | (0x68 << 8) | 0x68);
+                guiGraphics.fill(GuiPipeline.DEFAULT, x, y, x + 16, y + 16, (0xFF << 24) | (0x68 << 16) | (0x68 << 8) | 0x68);
             }
         }
     }

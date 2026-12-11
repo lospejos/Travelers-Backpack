@@ -7,7 +7,7 @@ import com.tiviacz.travelersbackpack.network.ServerboundActionTagPacket;
 import com.tiviacz.travelersbackpack.util.KeyHelper;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
@@ -21,18 +21,18 @@ public class SortingButtons extends WidgetBase<BackpackScreen> {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.ICONS, pos.x(), pos.y(), 77, 54, width, height, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.ICONS, pos.x(), pos.y(), 77, 54, width, height, 256, 256);
         if(isButtonHovered(pos, mouseX, mouseY, Buttons.SORT)) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.ICONS, pos.x() + 1, pos.y() + 2, 78, 69, 12, 12, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.ICONS, pos.x() + 1, pos.y() + 2, 78, 69, 12, 12, 256, 256);
         }
         if(isButtonHovered(pos, mouseX, mouseY, Buttons.QUICK_STACK)) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.ICONS, pos.x() + 13, pos.y() + 2, 90, 69, 12, 12, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.ICONS, pos.x() + 13, pos.y() + 2, 90, 69, 12, 12, 256, 256);
         }
         if(isButtonHovered(pos, mouseX, mouseY, Buttons.TRANSFER_TO_BACKPACK)) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.ICONS, pos.x() + 25, pos.y() + 2, 102, 69, 12, 12, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.ICONS, pos.x() + 25, pos.y() + 2, 102, 69, 12, 12, 256, 256);
         }
         if(isButtonHovered(pos, mouseX, mouseY, Buttons.TRANSFER_TO_PLAYER)) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.ICONS, pos.x() + 37, pos.y() + 2, 114, 69, 12, 12, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.ICONS, pos.x() + 37, pos.y() + 2, 114, 69, 12, 12, 256, 256);
         }
     }
 

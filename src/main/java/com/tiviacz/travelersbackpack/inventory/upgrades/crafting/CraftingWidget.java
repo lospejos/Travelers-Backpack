@@ -9,7 +9,7 @@ import com.tiviacz.travelersbackpack.inventory.upgrades.Point;
 import com.tiviacz.travelersbackpack.inventory.upgrades.ResultArrowElement;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 
 public class CraftingWidget extends UpgradeWidgetBase<CraftingUpgrade> {
     private final ResultArrowElement resultArrowElement;
@@ -29,10 +29,10 @@ public class CraftingWidget extends UpgradeWidgetBase<CraftingUpgrade> {
     public void renderBg(GuiGraphicsExtractor guiGraphics, int x, int y, int mouseX, int mouseY) {
         if(isTabOpened()) {
             if(isCraftingTweaksAdditionEnabled()) {
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.TABS, pos.x(), pos.y(), tabUv.x(), tabUv.y(), width - 19, height, 256, 256);
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.TABS, pos.x() + width - 20, pos.y(), tabUv.x() + 66, tabUv.y(), 20, height, 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.TABS, pos.x(), pos.y(), tabUv.x(), tabUv.y(), width - 19, height, 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.TABS, pos.x() + width - 20, pos.y(), tabUv.x() + 66, tabUv.y(), 20, height, 256, 256);
             } else {
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.TABS, pos.x(), pos.y(), tabUv.x(), tabUv.y(), width, height, 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.TABS, pos.x(), pos.y(), tabUv.x(), tabUv.y(), width, height, 256, 256);
             }
             guiGraphics.item(screen.getWrapper().getUpgrades().getStackInSlot(this.dataHolderSlot), pos.x() + 4, pos.y() + 4);
         }

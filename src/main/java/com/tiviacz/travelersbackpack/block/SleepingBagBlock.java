@@ -23,6 +23,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -75,7 +76,7 @@ public class SleepingBagBlock extends BedBlock implements EntityBlock {
     public SleepingBagBlock(DyeColor color, Properties properties) {
         super(color, properties
                 .forceSolidOn().bounceRestitution(0.33F)
-                .sound(SoundType.WOOL)
+                .sound(BlockSoundSets.WOOL)
                 .strength(0.2F)
                 .noOcclusion()
                 .ignitedByLava()

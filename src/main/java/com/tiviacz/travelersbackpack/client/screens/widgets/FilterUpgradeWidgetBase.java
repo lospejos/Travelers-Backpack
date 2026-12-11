@@ -12,7 +12,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
@@ -64,7 +64,7 @@ public class FilterUpgradeWidgetBase<W extends FilterUpgradeWidgetBase<W, U>, U 
     @Override
     public void renderBg(GuiGraphicsExtractor guiGraphics, int x, int y, int mouseX, int mouseY) {
         if(getUpgrade().isTagSelector() && isTabOpened()) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.TABS, pos.x(), pos.y(), 66, 149, 87, 103, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.TABS, pos.x(), pos.y(), 66, 149, 87, 103, 256, 256);
             guiGraphics.item(screen.getWrapper().getUpgrades().getStackInSlot(this.dataHolderSlot), pos.x() + 4, pos.y() + 4);
             int j = 0;
 
@@ -77,7 +77,7 @@ public class FilterUpgradeWidgetBase<W extends FilterUpgradeWidgetBase<W, U>, U 
             for(String tag : getTags()) {
                 j++;
                 if(j >= 5) return;
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.TABS, pos.x() + 7, calculateTagBoxY(getTags().indexOf(tag)), 153, 149, 73, 13, 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.TABS, pos.x() + 7, calculateTagBoxY(getTags().indexOf(tag)), 153, 149, 73, 13, 256, 256);
                 guiGraphics.enableScissor(posX, posY, maxX, maxY);
                 guiGraphics.text(screen.getFont(), getTrimmedText(tag), pos.x() + 9, calculateTagBoxY(getTags().indexOf(tag)) + 3, 0xFFFFFFFF, false);
                 guiGraphics.disableScissor();
@@ -91,14 +91,14 @@ public class FilterUpgradeWidgetBase<W extends FilterUpgradeWidgetBase<W, U>, U 
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
         super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.ICONS, this.tagIconElement.pos().x(), this.tagIconElement.pos().y(), 0, 186, this.tagIconElement.size().x(), this.tagIconElement.size().y(), 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.ICONS, this.tagIconElement.pos().x(), this.tagIconElement.pos().y(), 0, 186, this.tagIconElement.size().x(), this.tagIconElement.size().y(), 256, 256);
 
         if(isTabOpened()) {
             if(upgrade.isTagSelector()) {
                 if(!upgrade.getFirstFilterStack().isEmpty()) {
-                    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.ICONS, this.tagIconElement.pos().x(), this.tagIconElement.pos().y(), 186, 36, this.tagIconElement.size().x(), this.tagIconElement.size().y(), 256, 256);
+                    guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.ICONS, this.tagIconElement.pos().x(), this.tagIconElement.pos().y(), 186, 36, this.tagIconElement.size().x(), this.tagIconElement.size().y(), 256, 256);
                 } else {
-                    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.ICONS, this.tagIconElement.pos().x(), this.tagIconElement.pos().y(), 186, 0, this.tagIconElement.size().x(), this.tagIconElement.size().y(), 256, 256);
+                    guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.ICONS, this.tagIconElement.pos().x(), this.tagIconElement.pos().y(), 186, 0, this.tagIconElement.size().x(), this.tagIconElement.size().y(), 256, 256);
                 }
             }
             this.buttons.forEach(button -> button.renderButton(guiGraphics, mouseX, mouseY));

@@ -32,7 +32,7 @@ import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -180,12 +180,12 @@ public class BackpackScreen extends AbstractBackpackScreen<BackpackBaseMenu> imp
             }
 
             //Left Tank
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TANKS, x, y, 0, 0, 27, TOP_BAR_OFFSET - 9 + halfTankHeight, 256, 256);
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TANKS, x, y + TOP_BAR_OFFSET - 9 + halfTankHeight, uOffset, 256 - (tanksHeight + halfTankHeight + TOP_BAR_OFFSET), 27, tanksHeight + halfTankHeight + TOP_BAR_OFFSET - 9, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, TANKS, x, y, 0, 0, 27, TOP_BAR_OFFSET - 9 + halfTankHeight, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, TANKS, x, y + TOP_BAR_OFFSET - 9 + halfTankHeight, uOffset, 256 - (tanksHeight + halfTankHeight + TOP_BAR_OFFSET), 27, tanksHeight + halfTankHeight + TOP_BAR_OFFSET - 9, 256, 256);
 
             //Right Tank
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TANKS, x + posOffset, y, uOffset + 28, 0, 27, TOP_BAR_OFFSET - 9 + halfTankHeight, 256, 256);
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TANKS, x + posOffset, y + TOP_BAR_OFFSET - 9 + halfTankHeight, uOffset + 28, 256 - (tanksHeight + halfTankHeight + TOP_BAR_OFFSET), 27, tanksHeight + halfTankHeight + TOP_BAR_OFFSET - 9, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, TANKS, x + posOffset, y, uOffset + 28, 0, 27, TOP_BAR_OFFSET - 9 + halfTankHeight, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, TANKS, x + posOffset, y + TOP_BAR_OFFSET - 9 + halfTankHeight, uOffset + 28, 256 - (tanksHeight + halfTankHeight + TOP_BAR_OFFSET), 27, tanksHeight + halfTankHeight + TOP_BAR_OFFSET - 9, 256, 256);
         }
 
         //Render Upgrades
@@ -338,7 +338,7 @@ public class BackpackScreen extends AbstractBackpackScreen<BackpackBaseMenu> imp
     @Override
     public void drawUnsortableSlots(GuiGraphicsExtractor guiGraphics) {
         if(!getWrapper().getUnsortableSlots().isEmpty()) {
-            getWrapper().getUnsortableSlots().forEach(i -> guiGraphics.blit(RenderPipelines.GUI_TEXTURED, ICONS, this.getGuiLeft() + getMenu().getSlot(i).x, this.getGuiTop() + getMenu().getSlot(i).y, 25, 55, 16, 16, 256, 256));
+            getWrapper().getUnsortableSlots().forEach(i -> guiGraphics.blit(GuiPipeline.TEXTURED, ICONS, this.getGuiLeft() + getMenu().getSlot(i).x, this.getGuiTop() + getMenu().getSlot(i).y, 25, 55, 16, 16, 256, 256));
         }
     }
 

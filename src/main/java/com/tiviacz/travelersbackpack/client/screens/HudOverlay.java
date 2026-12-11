@@ -13,7 +13,7 @@ import com.tiviacz.travelersbackpack.util.RenderHelper;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -57,8 +57,8 @@ public class HudOverlay {
             tankSel = HoseItem.getHoseTank(player.getMainHandItem());
         }
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, OVERLAY, x, y, (tankSel == 2) ? 0 : 10, 0, 10, 23, 256, 256);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, OVERLAY, x - 12, y, (tankSel == 1) ? 0 : 10, 0, 10, 23, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, OVERLAY, x, y, (tankSel == 2) ? 0 : 10, 0, 10, 23, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, OVERLAY, x - 12, y, (tankSel == 1) ? 0 : 10, 0, 10, 23, 256, 256);
     }
 
     public static void drawGuiTank(GuiGraphicsExtractor guiGraphics, FluidTank tank, int startX, int startY, int height, int width) {

@@ -12,7 +12,7 @@ import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.PreeditEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -67,10 +67,10 @@ public class AnvilWidget extends UpgradeWidgetBase<AnvilUpgrade> {
 
         if(isTabOpened()) {
             boolean hasInput = !this.upgrade.getInputStack().isEmpty();
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.TABS_2, pos.x() + nameField.pos().x(), pos.y() + nameField.pos().y(), 93, hasInput ? 92 : 108, nameField.size().x(), nameField.size().y(), 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.TABS_2, pos.x() + nameField.pos().x(), pos.y() + nameField.pos().y(), 93, hasInput ? 92 : 108, nameField.size().x(), nameField.size().y(), 256, 256);
 
             if((hasInput || !this.upgrade.getAdditionStack().isEmpty()) && this.upgrade.getResult().isEmpty()) {
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.TABS_2, pos.x() + errorIcon.pos().x(), pos.y() + errorIcon.pos().y(), 189, 92, errorIcon.size().x(), errorIcon.size().y(), 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.TABS_2, pos.x() + errorIcon.pos().x(), pos.y() + errorIcon.pos().y(), 189, 92, errorIcon.size().x(), errorIcon.size().y(), 256, 256);
             }
 
             this.nameBox.setX(pos.x() + nameField.pos().x() + 3);

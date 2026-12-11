@@ -49,7 +49,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
@@ -127,8 +127,8 @@ public class TravelersBackpackItem extends BlockItem {
                     }
 
                     level.gameEvent(player, GameEvent.BLOCK_PLACE, blockpos);
-                    SoundType soundtype = blockstate1.getSoundType();
-                    level.playSound(player, blockpos, this.getPlaceSound(blockstate1), SoundSource.BLOCKS, (soundtype.getVolume() + 1.0F) / 2.0F, soundtype.getPitch() * 0.8F);
+                    BlockSoundSet soundSet = blockstate1.getSounds(level);
+                    soundSet.placeSound().ifPresent(sound -> level.playSound(player, blockpos, sound.value(), SoundSource.BLOCKS, (soundSet.volume() + 1.0F) / 2.0F, soundSet.pitch() * 0.8F));
 
                     if(player == null || !player.getAbilities().instabuild) {
                         itemstack.shrink(1);

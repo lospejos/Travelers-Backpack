@@ -198,7 +198,7 @@ public class BackpackBlockEntity extends BlockEntity implements MenuProvider, Re
             BlockPos sleepingBagPos2 = sleepingBagPos1.relative(direction);
 
             if(level.getBlockState(sleepingBagPos1).getBlock() instanceof SleepingBagBlock && level.getBlockState(sleepingBagPos2).getBlock() instanceof SleepingBagBlock) {
-                level.playSound(null, sleepingBagPos2, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.5F, 1.0F);
+                level.playSound(null, sleepingBagPos2, SoundEvents.WOOL.placeSound().get().value(), SoundSource.BLOCKS, 0.5F, 1.0F);
                 level.setBlock(sleepingBagPos2, Blocks.AIR.defaultBlockState(), 3);
                 level.setBlock(sleepingBagPos1, Blocks.AIR.defaultBlockState(), 3);
                 setSleepingBagDeployed(false);

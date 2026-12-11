@@ -98,7 +98,7 @@ public class BackpackDeathHelper {
         PacketDistributor.sendToPlayer((ServerPlayer)player, new ClientboundSendMessagePacket(false, targetPos));
         LogHelper.info("Your backpack has been placed at" + " X: " + targetPos.getX() + " Y: " + targetPos.getY() + " Z: " + targetPos.getZ());
 
-        level.playSound(player, targetPos.getX(), targetPos.getY(), targetPos.getZ(), block.defaultBlockState().getSoundType().getPlaceSound(), SoundSource.BLOCKS, 0.5F, 1.0F);
+        block.defaultBlockState().getSounds(level).placeSound().ifPresent(sound -> level.playSound(player, targetPos.getX(), targetPos.getY(), targetPos.getZ(), sound, SoundSource.BLOCKS, 0.5F, 1.0F));
 
         TravelersBackpackItem.updateCustomBlockEntityTag(level, player, targetPos, stack);
         level.getBlockState(targetPos).getBlock().setPlacedBy(level, targetPos, level.getBlockState(targetPos), player, stack);

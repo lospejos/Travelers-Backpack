@@ -9,7 +9,7 @@ import com.tiviacz.travelersbackpack.inventory.upgrades.ResultArrowElement;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -43,7 +43,7 @@ public class StonecutterWidget extends UpgradeWidgetBase<StonecutterUpgrade> {
         super.renderBg(guiGraphics, x, y, mouseX, mouseY);
         if(isTabOpened()) {
             this.resultArrowElement.renderBg(guiGraphics, x, y, mouseX, mouseY);
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.TABS_2, pos.x() + craftArrowElement.pos().x(), pos.y() + craftArrowElement.pos().y(), 72, 105, craftArrowElement.size().x(), craftArrowElement.size().y(), 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.TABS_2, pos.x() + craftArrowElement.pos().x(), pos.y() + craftArrowElement.pos().y(), 72, 105, craftArrowElement.size().x(), craftArrowElement.size().y(), 256, 256);
 
             int xo = this.pos.x();
             int yo = this.pos.y();
@@ -52,7 +52,7 @@ public class StonecutterWidget extends UpgradeWidgetBase<StonecutterUpgrade> {
             int spriteY = 105;
             int scrollerXStart = xo + 74;
             int scrollerYStart = yo + 44;
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.TABS_2, scrollerXStart, scrollerYStart + sy, spriteX, spriteY, 12, 15, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.TABS_2, scrollerXStart, scrollerYStart + sy, spriteX, spriteY, 12, 15, 256, 256);
             if(mouseX >= scrollerXStart && mouseY >= scrollerYStart && mouseX < scrollerXStart + 12 && mouseY < scrollerYStart + 54) {
                 if(this.isScrollBarActive()) {
                     guiGraphics.requestCursor(this.scrolling ? CursorTypes.RESIZE_NS : CursorTypes.POINTING_HAND);
@@ -100,7 +100,7 @@ public class StonecutterWidget extends UpgradeWidgetBase<StonecutterUpgrade> {
             }
 
             int textureY = posY - 1;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.TABS_2, posX, textureY, spriteX, 105, 16, 18, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, BackpackScreen.TABS_2, posX, textureY, spriteX, 105, 16, 18, 256, 256);
             if(xm >= posX && ym >= textureY && xm < posX + 16 && ym < textureY + 18) {
                 graphics.requestCursor(CursorTypes.POINTING_HAND);
             }

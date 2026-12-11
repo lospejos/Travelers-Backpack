@@ -19,7 +19,7 @@ import com.tiviacz.travelersbackpack.util.TextUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -258,11 +258,11 @@ public class VoidWidget extends FilterUpgradeWidgetBase<VoidWidget, VoidUpgrade>
     public void renderTrashBin(GuiGraphicsExtractor guiGraphics, int x, int y, int color, float progress) {
         guiGraphics.pose().pushMatrix();
         guiGraphics.pose().rotateAbout(Axis.ZP.rotationDegrees(progress * 7.5F).angle(), x, y);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TRASH_UPGRADE, x, y - (int)(1 * progress), 6, 4, 4, 1, 16, 16, color); //Top
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TRASH_UPGRADE, x - 2, y + 1 - (int)(1 * progress), 4, 5, 8, 1, 16, 16, color); //Middle
+        guiGraphics.blit(GuiPipeline.TEXTURED, TRASH_UPGRADE, x, y - (int)(1 * progress), 6, 4, 4, 1, 16, 16, color); //Top
+        guiGraphics.blit(GuiPipeline.TEXTURED, TRASH_UPGRADE, x - 2, y + 1 - (int)(1 * progress), 4, 5, 8, 1, 16, 16, color); //Middle
         guiGraphics.pose().popMatrix();
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TRASH_UPGRADE, x - 2, y + 2, 4, 6, 8, 1, 16, 16, color); //Middle
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TRASH_UPGRADE, x - 1, y + 3, 5, 7, 6, 5, 16, 16, color); //Bottom
+        guiGraphics.blit(GuiPipeline.TEXTURED, TRASH_UPGRADE, x - 2, y + 2, 4, 6, 8, 1, 16, 16, color); //Middle
+        guiGraphics.blit(GuiPipeline.TEXTURED, TRASH_UPGRADE, x - 1, y + 3, 5, 7, 6, 5, 16, 16, color); //Bottom
     }
 
     public void tickAnimation() {

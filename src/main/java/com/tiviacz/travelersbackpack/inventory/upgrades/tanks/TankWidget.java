@@ -18,7 +18,7 @@ import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -112,15 +112,15 @@ public class TankWidget extends UpgradeWidgetBase<TanksUpgrade> {
         }
 
         //Top segment
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.ICONS, x, y, 0, 95, 18, 18, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.ICONS, x, y, 0, 95, 18, 18, 256, 256);
 
         //Middle segment
         for(int i = 1; i <= (screen.isScrollable ? screen.visibleRows : rows) - 2; i++) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.ICONS, x, y + (18 * i), 0, 113, 18, 18, 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.ICONS, x, y + (18 * i), 0, 113, 18, 18, 256, 256);
         }
 
         //Bottom segment
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.ICONS, x, y + (18 * ((screen.isScrollable ? screen.visibleRows : rows) - 1)), 0, 131, 18, 18, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.ICONS, x, y + (18 * ((screen.isScrollable ? screen.visibleRows : rows) - 1)), 0, 131, 18, 18, 256, 256);
     }
 
     @Environment(EnvType.CLIENT)

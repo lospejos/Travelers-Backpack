@@ -460,7 +460,7 @@ public class ServerActions {
         }
         ItemStack backpack = AttachmentUtils.getWearingBackpack(player);
         if(BackpackBlockEntity.canPlaceSleepingBag(sleepingBagPos2, level) && BackpackBlockEntity.canPlaceSleepingBag(sleepingBagPos1, level)) {
-            level.playSound(null, sleepingBagPos2, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.5F, 1.0F);
+            level.playSound(null, sleepingBagPos2, SoundEvents.WOOL.placeSound().get().value(), SoundSource.BLOCKS, 0.5F, 1.0F);
 
             if(!level.isClientSide()) {
                 BlockState sleepingBagState = BackpackBlockEntity.getProperSleepingBag(backpack.getOrDefault(ModDataComponents.SLEEPING_BAG_COLOR, DyeColor.RED.getId()));
@@ -540,7 +540,7 @@ public class ServerActions {
             List<Integer> settings = hose.getOrDefault(ModDataComponents.HOSE_MODES, List.of(1, 1));
             hose.set(ModDataComponents.HOSE_MODES, List.of(mode, settings.get(1)));
         }
-        player.level().playSound(null, player.position().x(), player.position().y() + 0.5, player.position().z(), SoundEvents.COPPER_BULB_HIT, SoundSource.BLOCKS, 1.0F, 1.0F);
+        player.level().playSound(null, player.position().x(), player.position().y() + 0.5, player.position().z(), SoundEvents.COPPER_BULB.hitSound().get().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
     }
 
     public static void toggleHoseTank(Player player, int tank) {

@@ -13,7 +13,7 @@ import com.tiviacz.travelersbackpack.network.ServerboundActionTagPacket;
 import com.tiviacz.travelersbackpack.util.Reference;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -73,28 +73,28 @@ public class UpgradeWidgetBase<U extends UpgradeBase> extends WidgetBase<Backpac
                     int remX = sizeX - splitX;
 
                     //Upper
-                    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.TABS, pos.x(), pos.y(), tabUv.x(), tabUv.y(), splitX, splitY, 256, 256); //Left
-                    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.TABS, pos.x() + splitX, pos.y(), tabUv.x() + tabUvWidth - remX, tabUv.y(), remX, splitY, 256, 256);//Right
+                    guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.TABS, pos.x(), pos.y(), tabUv.x(), tabUv.y(), splitX, splitY, 256, 256); //Left
+                    guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.TABS, pos.x() + splitX, pos.y(), tabUv.x() + tabUvWidth - remX, tabUv.y(), remX, splitY, 256, 256);//Right
 
                     //Lower
-                    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.TABS, pos.x(), pos.y() + splitY, tabUv.x(), tabUv.y() + tabUvHeight - remY, splitX, remY, 256, 256);
-                    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.TABS, pos.x() + splitX, pos.y() + splitY, tabUv.x() + tabUvWidth - remX, tabUv.y() + tabUvHeight - remY, remX, remY, 256, 256);
+                    guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.TABS, pos.x(), pos.y() + splitY, tabUv.x(), tabUv.y() + tabUvHeight - remY, splitX, remY, 256, 256);
+                    guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.TABS, pos.x() + splitX, pos.y() + splitY, tabUv.x() + tabUvWidth - remX, tabUv.y() + tabUvHeight - remY, remX, remY, 256, 256);
                 } else {
                     //Upper
-                    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.TABS, pos.x(), pos.y(), tabUv.x(), tabUv.y(), width, splitY, 256, 256);
+                    guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.TABS, pos.x(), pos.y(), tabUv.x(), tabUv.y(), width, splitY, 256, 256);
                     //Lower
-                    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.TABS, pos.x(), pos.y() + splitY, tabUv.x(), tabUv.y() + tabUvHeight - remY, width, remY, 256, 256);
+                    guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.TABS, pos.x(), pos.y() + splitY, tabUv.x(), tabUv.y() + tabUvHeight - remY, width, remY, 256, 256);
                 }
 
                 int slotOffset = hasButtons() ? 43 : 22;
 
                 for(int i = 0; i < filter.getRows(); i++) {
                     for(int j = 0; j < filter.getSlotsInRow(i); j++) {
-                        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.TABS, pos.x() + 6 + j * 18, pos.y() + slotOffset + i * 18, 233, 0, 18, 18, 256, 256);
+                        guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.TABS, pos.x() + 6 + j * 18, pos.y() + slotOffset + i * 18, 233, 0, 18, 18, 256, 256);
                     }
                 }
             } else {
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.getBackgroundTexture(), pos.x(), pos.y(), tabUv.x(), tabUv.y(), width, height, 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, this.getBackgroundTexture(), pos.x(), pos.y(), tabUv.x(), tabUv.y(), width, height, 256, 256);
             }
             ItemStack upgradeStack = screen.getWrapper().getUpgrades().getStackInSlot(this.dataHolderSlot);
             guiGraphics.item(upgradeStack, pos.x() + 4, pos.y() + 4);
@@ -188,7 +188,7 @@ public class UpgradeWidgetBase<U extends UpgradeBase> extends WidgetBase<Backpac
                 for(int i = 0; i < filterSlots.getRows(); i++) {
                     for(int j = 0; j < filterSlots.getSlotsInRow(i); j++) {
                         if(j + i * 3 < activeSlots) {
-                            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.ICONS, pos.x() + 6 + 18 * j, pos.y() + 43 + 18 * i, 24, 36, 18, 18, 256, 256);
+                            guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.ICONS, pos.x() + 6 + 18 * j, pos.y() + 43 + 18 * i, 24, 36, 18, 18, 256, 256);
                         }
                     }
                 }
@@ -198,7 +198,7 @@ public class UpgradeWidgetBase<U extends UpgradeBase> extends WidgetBase<Backpac
 
     public void renderRemoveButton(GuiGraphicsExtractor guiGraphics, double mouseX, double mouseY) {
         if(isTabOpened()) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.ICONS, pos.x() + this.removeElement.pos().x(), pos.y() + this.removeElement.pos().y(), 42, 36, this.removeElement.size().x(), this.removeElement.size().y(), 256, 256);
+            guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.ICONS, pos.x() + this.removeElement.pos().x(), pos.y() + this.removeElement.pos().y(), 42, 36, this.removeElement.size().x(), this.removeElement.size().y(), 256, 256);
         }
     }
 
@@ -223,12 +223,12 @@ public class UpgradeWidgetBase<U extends UpgradeBase> extends WidgetBase<Backpac
     public void renderEnableButton(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
         if(this.upgrade instanceof IEnable e && !this.upgrade.isTabOpened()) {
             if(e.isEnabled(this.upgrade)) {
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.ICONS, pos.x() + this.enableElement.pos().x(), pos.y() + this.enableElement.pos().y(), 18, 24, this.enableElement.size().x(), this.enableElement.size().y(), 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.ICONS, pos.x() + this.enableElement.pos().x(), pos.y() + this.enableElement.pos().y(), 18, 24, this.enableElement.size().x(), this.enableElement.size().y(), 256, 256);
                 if(isMouseOverEnableButton(mouseX, mouseY)) {
                     guiGraphics.fillGradient(pos.x() + this.enableElement.pos().x(), pos.y() + this.enableElement.pos().y() + 7, pos.x() + this.enableElement.pos().x() + 3, pos.y() + this.enableElement.pos().y() + 12, -2130706433, -2130706433);
                 }
             } else {
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.ICONS, pos.x() + this.enableElement.pos().x(), pos.y() + this.enableElement.pos().y(), 18, 37, this.enableElement.size().x(), this.enableElement.size().y(), 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.ICONS, pos.x() + this.enableElement.pos().x(), pos.y() + this.enableElement.pos().y(), 18, 37, this.enableElement.size().x(), this.enableElement.size().y(), 256, 256);
                 if(isMouseOverEnableButton(mouseX, mouseY)) {
                     guiGraphics.fillGradient(pos.x() + this.enableElement.pos().x(), pos.y() + this.enableElement.pos().y() + 1, pos.x() + this.enableElement.pos().x() + 3, pos.y() + this.enableElement.pos().y() + 6, -2130706433, -2130706433);
                 }

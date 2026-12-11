@@ -8,7 +8,7 @@ import com.tiviacz.travelersbackpack.inventory.upgrades.ResultArrowElement;
 import com.tiviacz.travelersbackpack.util.Reference;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 
 public class AbstractSmeltingWidget<T> extends UpgradeWidgetBase<AbstractSmeltingUpgrade<T>> {
     public final ResultArrowElement resultArrowElement;
@@ -37,7 +37,7 @@ public class AbstractSmeltingWidget<T> extends UpgradeWidgetBase<AbstractSmeltin
                 long progress = burnTimeFinish - gameTime;
                 float p = (float)progress / upgrade.getBurnTotalTime();
                 int k = Math.clamp((int)Math.ceil(13 * p), 0, 13);
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.TABS, pos.x() + 7, pos.y() + 55 - k, 0, 213 - k, 14, k + 1, 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.TABS, pos.x() + 7, pos.y() + 55 - k, 0, 213 - k, 14, k + 1, 256, 256);
             }
 
             if(upgrade.isCooking()) {
@@ -45,7 +45,7 @@ public class AbstractSmeltingWidget<T> extends UpgradeWidgetBase<AbstractSmeltin
                 long cookProgress = cookTimeFinish - gameTime;
                 float cp = 1.0f - (float)cookProgress / upgrade.getCookingTotalTime();
                 int l = (int)Math.ceil(10 * cp);
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BackpackScreen.TABS, pos.x() + 28, pos.y() + 42, 14, 200, l, 13, 256, 256);
+                guiGraphics.blit(GuiPipeline.TEXTURED, BackpackScreen.TABS, pos.x() + 28, pos.y() + 42, 14, 200, l, 13, 256, 256);
             }
         }
     }
