@@ -49,7 +49,7 @@ public class InventoryScroll extends ScrollPanel {
     }
 
     @Override
-    public NarratableEntry.NarrationPriority narrationPriority() {
+    public NarratableEntry.NarrationPriority narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger trigger) {
         return NarratableEntry.NarrationPriority.NONE;
     }
 

@@ -165,7 +165,7 @@ public class UpgradeWidgetBase<U extends UpgradeBase> extends WidgetBase<Backpac
 
     @Override
     public boolean isMouseOver(double pMouseX, double pMouseY) {
-        if(screen.getHoveredSlot() != null) {
+        if(screen.getHoveredBackpackSlot() != null) {
             return false;
         }
         if(isMouseOverEnableButton(pMouseX, pMouseY)) {

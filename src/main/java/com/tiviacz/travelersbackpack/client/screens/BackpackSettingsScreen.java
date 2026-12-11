@@ -23,6 +23,7 @@ import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
@@ -190,14 +191,12 @@ public class BackpackSettingsScreen extends AbstractBackpackScreen<BackpackSetti
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
-        this.extractTooltip(guiGraphics, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
+        this.extractTooltip(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY());
     }
 
-    @Override
-    protected void extractTooltip(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractTooltip(guiGraphics, mouseX, mouseY);
+    private void extractTooltip(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
         this.children().stream().filter(w -> w instanceof WidgetBase).forEach(w -> ((WidgetBase)w).renderTooltip(guiGraphics, mouseX, mouseY));
     }
 
@@ -246,17 +245,18 @@ public class BackpackSettingsScreen extends AbstractBackpackScreen<BackpackSetti
     }
 
     @Override
-    public void slotClicked(Slot slot, int slotId, int button, ContainerInput type) {
+    protected void slotClicked(SlotWidget slotWidget, int slotId, int button, ContainerInput type) {
+        Slot slot = slotWidget == null ? null : slotWidget.slot();
         //Selecting or unselecting unsortable slots by clicking the single slot
         if(selectSlots(slot, button)) {
             return;
         }
-        super.slotClicked(slot, slotId, button, type);
+        super.slotClicked(slotWidget, slotId, button, type);
     }
 
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
-        Slot slot = this.hoveredSlot;
+        Slot slot = getHoveredBackpackSlot();
         //Selecting or unselecting unsortable and memory slots by dragging mouse cursor
         if(selectSlots(slot, event.button())) {
             return true;

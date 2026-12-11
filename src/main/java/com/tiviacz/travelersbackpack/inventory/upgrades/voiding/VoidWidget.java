@@ -76,7 +76,7 @@ public class VoidWidget extends FilterUpgradeWidgetBase<VoidWidget, VoidUpgrade>
         super.renderUnderTooltip(guiGraphics, mouseX, mouseY, partialTicks);
 
         //Highlight slot under mouse
-        Slot slot = screen.hoveredSlot;
+        Slot slot = screen.getHoveredBackpackSlot();
         if(isHoveringWithTrashBin() && slot != null && canSelectSlot(slot) && !this.selectedSlots.contains(slot.index)) {
             drawRedHighlight(guiGraphics, slot);
         }
@@ -172,7 +172,7 @@ public class VoidWidget extends FilterUpgradeWidgetBase<VoidWidget, VoidUpgrade>
 
     public boolean select(MouseButtonEvent event) {
         if(isHoveringWithTrashBin()) {
-            if(selectSlots(screen.hoveredSlot, event.button())) {
+            if(selectSlots(screen.getHoveredBackpackSlot(), event.button())) {
                 return true;
             }
             if(screen.mappedWidgets.get(TanksUpgrade.class) instanceof TankWidget tankWidget) {

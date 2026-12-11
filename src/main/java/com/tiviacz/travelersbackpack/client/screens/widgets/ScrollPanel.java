@@ -152,6 +152,10 @@ public abstract class ScrollPanel extends AbstractContainerEventHandler implemen
     }
 
     @Override
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        extractRenderState(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY(), 0.0F);
+    }
+
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
         guiGraphics.enableScissor(this.left, this.top, this.right, this.bottom);
 

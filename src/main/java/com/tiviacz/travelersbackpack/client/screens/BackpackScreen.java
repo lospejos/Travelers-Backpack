@@ -313,18 +313,19 @@ public class BackpackScreen extends AbstractBackpackScreen<BackpackBaseMenu> imp
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        this.extractContents(guiGraphics, mouseX, mouseY, partialTicks);
-        this.extractCarriedItem(guiGraphics, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float partialTicks = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+        this.extractContents(guiGraphics);
+        this.extractCarriedItem(guiGraphics);
 
         this.children().stream().filter(w -> w instanceof WidgetBase).forEach(w -> ((WidgetBase)w).renderUnderTooltip(guiGraphics, mouseX, mouseY, partialTicks));
         this.extractTooltip(guiGraphics, mouseX, mouseY);
         this.children().stream().filter(w -> w instanceof WidgetBase).forEach(w -> ((WidgetBase)w).renderOnTop(guiGraphics, mouseX, mouseY, partialTicks));
     }
 
-    @Override
-    protected void extractTooltip(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractTooltip(guiGraphics, mouseX, mouseY);
+    private void extractTooltip(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
         this.buttons.forEach(button -> {
             if(getWrapper().showMoreButtons() || button instanceof MoreButton || button instanceof EquipButton) {
                 button.renderTooltip(guiGraphics, mouseX, mouseY);
@@ -356,7 +357,7 @@ public class BackpackScreen extends AbstractBackpackScreen<BackpackBaseMenu> imp
     }
 
     @Override
-    protected boolean hasClickedOutside(double pMouseX, double pMouseY, int pGuiLeft, int pGuiTop) {
+    protected boolean hasClickedOutside(double pMouseX, double pMouseY) {
         if(!this.menu.getCarried().isEmpty()) {
             for(GuiEventListener widget : children()) {
                 if(widget instanceof WidgetBase base) {
@@ -364,10 +365,10 @@ public class BackpackScreen extends AbstractBackpackScreen<BackpackBaseMenu> imp
                 }
             }
         }
-        if(getHoveredSlot() != null) {
+        if(getHoveredBackpackSlot() != null) {
             return false;
         }
-        return pMouseX < (double)pGuiLeft || pMouseY < (double)pGuiTop || pMouseX >= (double)(pGuiLeft + this.imageWidth) || pMouseY >= (double)(pGuiTop + this.imageHeight);
+        return pMouseX < (double)this.leftPos || pMouseY < (double)this.topPos || pMouseX >= (double)(this.leftPos + this.imageWidth) || pMouseY >= (double)(this.topPos + this.imageHeight);
     }
 
     @Override
@@ -424,7 +425,7 @@ public class BackpackScreen extends AbstractBackpackScreen<BackpackBaseMenu> imp
         }
         if(KeybindHandler.OPEN_BACKPACK.matches(event)) {
             LocalPlayer playerEntity = this.minecraft.player;
-            if(playerEntity != null && (hoveredSlot == null || !(hoveredSlot.getItem().getItem() instanceof TravelersBackpackItem))) {
+            if(playerEntity != null && (getHoveredBackpackSlot() == null || !(getHoveredBackpackSlot().getItem().getItem() instanceof TravelersBackpackItem))) {
                 this.onClose();
             }
             return true;

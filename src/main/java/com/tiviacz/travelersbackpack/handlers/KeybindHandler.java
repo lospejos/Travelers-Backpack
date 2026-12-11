@@ -114,7 +114,7 @@ public class KeybindHandler {
                 }
                 if(screen instanceof AbstractContainerScreen<?> containerScreen && client.player != null) {
                     if(KeybindHandler.OPEN_BACKPACK.matches(keyEvent)) {
-                        Slot slot = containerScreen.hoveredSlot;
+                        Slot slot = ScreenRenderHandler.getHoveredSlot(containerScreen);
                         if(slot != null && slot.getItem().getItem() instanceof TravelersBackpackItem && slot.allowModification(client.player) && slot.container instanceof Inventory) {
                             ServerboundActionTagPacket.create(ServerboundActionTagPacket.OPEN_BACKPACK, slot.getContainerSlot(), true);
                         }

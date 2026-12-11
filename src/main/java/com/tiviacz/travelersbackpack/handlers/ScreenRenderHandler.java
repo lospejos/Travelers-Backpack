@@ -32,6 +32,11 @@ import java.util.List;
 import java.util.Optional;
 
 public class ScreenRenderHandler {
+    public static Slot getHoveredSlot(AbstractContainerScreen<?> screen) {
+        var widget = screen.getHoveredSlot();
+        return widget == null ? null : widget.slot();
+    }
+
     public static void renderAboveContents(AbstractContainerScreen<?> screen, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
@@ -41,7 +46,7 @@ public class ScreenRenderHandler {
         if(!TravelersBackpackItem.isCreative(player)) {
             var menu = screen.getMenu();
             ItemStack carried = menu.getCarried();
-            Slot hoveredSlot = screen.hoveredSlot;
+            Slot hoveredSlot = getHoveredSlot(screen);
             Optional<TooltipComponent> tooltip = Optional.empty();
 
             guiGraphics.pose().pushMatrix();

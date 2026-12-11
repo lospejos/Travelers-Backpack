@@ -28,6 +28,11 @@ public class WidgetBase<T extends AbstractBackpackScreen<?>> implements Renderab
         return this.pos;
     }
 
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        extractRenderState(guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY(), 0.0F);
+    }
+
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
 
     }
@@ -88,7 +93,7 @@ public class WidgetBase<T extends AbstractBackpackScreen<?>> implements Renderab
     }
 
     @Override
-    public NarrationPriority narrationPriority() {
+    public NarrationPriority narrationPriority(net.minecraft.client.gui.narration.NarrationTrigger trigger) {
         return NarrationPriority.NONE;
     }
 

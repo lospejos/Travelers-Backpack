@@ -62,8 +62,9 @@ public abstract class AbstractBackpackScreen<T extends AbstractBackpackMenu> ext
         return this.font;
     }
 
-    public Slot getHoveredSlot() {
-        return this.hoveredSlot;
+    public Slot getHoveredBackpackSlot() {
+        var widget = getHoveredSlot();
+        return widget == null ? null : widget.slot();
     }
 
     public void updateDimensions() {
@@ -203,8 +204,11 @@ public abstract class AbstractBackpackScreen<T extends AbstractBackpackMenu> ext
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float a = 0.0F;
         int x = (this.width - this.imageWidth) / 2;
         int y = (this.height - this.imageHeight) / 2;
         renderScreen(guiGraphics, x, y, mouseX, mouseY, a);
@@ -220,12 +224,13 @@ public abstract class AbstractBackpackScreen<T extends AbstractBackpackMenu> ext
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        if(this.hoveredSlot != null && this.hoveredSlot.hasItem()) {
+        var hovered = getHoveredBackpackSlot();
+        if(hovered != null && hovered.hasItem()) {
             if(super.mouseScrolled(mouseX, mouseY, scrollX, scrollY)) {
                 return true;
             }
         }
-        if(this.scroll != null && !(TravelersBackpack.mouseTweaksLoaded && hoveredSlot != null)) {
+        if(this.scroll != null && !(TravelersBackpack.mouseTweaksLoaded && hovered != null)) {
             return this.scroll.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
         }
         return false;
