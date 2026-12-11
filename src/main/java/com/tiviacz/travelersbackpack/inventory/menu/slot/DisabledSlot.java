@@ -6,7 +6,7 @@ import net.minecraft.world.inventory.Slot;
 
 public class DisabledSlot extends Slot {
     public DisabledSlot(Container container, int index, int xPosition, int yPosition) {
-        super(container, index, xPosition, yPosition);
+        super(container, index, xPosition, yPosition, Slot.Section.CONTAINER);
     }
 
     @Override

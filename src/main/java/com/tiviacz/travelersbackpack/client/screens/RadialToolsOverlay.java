@@ -39,7 +39,7 @@ public final class RadialToolsOverlay {
         drawCrosshair = true;
         if(tools == null) return -1;
 
-        openProgress = Mth.clamp(openProgress, 0.0F, 1.0F);
+        openProgress = Math.clamp(openProgress, 0.0F, 1.0F);
         float t = openProgress;
         t = t * t * (3.0F - 2.0F * t);
         float scale = t;

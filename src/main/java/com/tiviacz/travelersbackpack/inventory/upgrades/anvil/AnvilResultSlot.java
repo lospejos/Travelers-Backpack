@@ -11,7 +11,7 @@ public class AnvilResultSlot extends Slot implements ShiftDirectionProvider<Anvi
     private final AnvilUpgrade upgradeParent;
 
     public AnvilResultSlot(AnvilUpgrade upgradeParent, Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+        super(container, slot, x, y, Slot.Section.RESULT);
         this.upgradeParent = upgradeParent;
     }
 

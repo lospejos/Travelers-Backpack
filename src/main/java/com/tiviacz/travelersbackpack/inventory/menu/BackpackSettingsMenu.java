@@ -76,7 +76,7 @@ public class BackpackSettingsMenu extends AbstractBackpackMenu {
                         this.addSlot(new DisabledSlot(inventory, x + y * 9 + 9, modifiedOffset + 8 + x * 18, (wrapper.getRows() * 18 + 7 + 25) + y * 18));
                         this.disabledSlotIndex = this.slots.size() - 1;
                     } else {
-                        this.addSlot(new Slot(inventory, x + y * 9 + 9, modifiedOffset + 8 + x * 18, (wrapper.getRows() * 18 + 7 + 25) + y * 18));
+                        this.addSlot(new Slot(inventory, x + y * 9 + 9, modifiedOffset + 8 + x * 18, (wrapper.getRows() * 18 + 7 + 25) + y * 18, Slot.Section.INVENTORY));
                     }
                 }
             }
@@ -86,17 +86,17 @@ public class BackpackSettingsMenu extends AbstractBackpackMenu {
                     this.addSlot(new DisabledSlot(inventory, x, modifiedOffset + 8 + x * 18, wrapper.getRows() * 18 + 10 + 80));
                     this.disabledSlotIndex = this.slots.size() - 1;
                 } else {
-                    this.addSlot(new Slot(inventory, x, modifiedOffset + 8 + x * 18, wrapper.getRows() * 18 + 10 + 80));
+                    this.addSlot(new Slot(inventory, x, modifiedOffset + 8 + x * 18, wrapper.getRows() * 18 + 10 + 80, Slot.Section.HOTBAR));
                 }
             }
         } else {
             for(int y = 0; y < 3; y++) {
                 for(int x = 0; x < 9; x++) {
-                    this.addSlot(new Slot(inventory, x + y * 9 + 9, modifiedOffset + 8 + x * 18, (18 + wrapper.getRows() * 18 + 14) + y * 18));
+                    this.addSlot(new Slot(inventory, x + y * 9 + 9, modifiedOffset + 8 + x * 18, (18 + wrapper.getRows() * 18 + 14) + y * 18, Slot.Section.INVENTORY));
                 }
             }
             for(int x = 0; x < 9; x++) {
-                this.addSlot(new Slot(inventory, x, modifiedOffset + 8 + x * 18, wrapper.getRows() * 18 + 10 + 80));
+                this.addSlot(new Slot(inventory, x, modifiedOffset + 8 + x * 18, wrapper.getRows() * 18 + 10 + 80, Slot.Section.HOTBAR));
             }
         }
     }

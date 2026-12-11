@@ -233,7 +233,7 @@ public class AnvilUpgrade extends UpgradeBase<AnvilUpgrade> {
             result.remove(DataComponents.CUSTOM_NAME);
         }
 
-        this.cost = price <= 0 ? 0 : (int)Mth.clamp(repairCost + price, 0L, Integer.MAX_VALUE);
+        this.cost = price <= 0 ? 0 : (int)Math.clamp(repairCost + price, 0L, Integer.MAX_VALUE);
         if(price <= 0) {
             result = ItemStack.EMPTY;
         }

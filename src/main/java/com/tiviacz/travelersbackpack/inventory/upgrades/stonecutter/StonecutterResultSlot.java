@@ -11,7 +11,7 @@ public class StonecutterResultSlot<T extends UpgradeBase<?>> extends Slot implem
     private final T upgradeParent;
 
     public StonecutterResultSlot(T upgradeParent, Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+        super(container, slot, x, y, Slot.Section.RESULT);
         this.upgradeParent = upgradeParent;
     }
 

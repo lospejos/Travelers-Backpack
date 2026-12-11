@@ -45,7 +45,7 @@ public class ToolsScreen extends Screen {
         if(openStartMs < 0) openStartMs = now;
 
         float durMs = 180.0F;
-        return Mth.clamp((now - openStartMs) / durMs, 0.0f, 1.0f);
+        return Math.clamp((now - openStartMs) / durMs, 0.0f, 1.0f);
     }
 
     @Override

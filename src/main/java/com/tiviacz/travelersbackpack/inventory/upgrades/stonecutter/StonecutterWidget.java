@@ -184,7 +184,7 @@ public class StonecutterWidget extends UpgradeWidgetBase<StonecutterUpgrade> {
             int yscr = this.pos.y() + 46;
             int yscr2 = yscr + 54;
             this.scrollOffs = ((float)event.y() - yscr - 7.5F) / (yscr2 - yscr - 15.0F);
-            this.scrollOffs = Mth.clamp(this.scrollOffs, 0.0F, 1.0F);
+            this.scrollOffs = Math.clamp(this.scrollOffs, 0.0F, 1.0F);
             this.startIndex = (int)(this.scrollOffs * this.getOffscreenRows() + 0.5) * 4;
             return true;
         } else {
@@ -207,7 +207,7 @@ public class StonecutterWidget extends UpgradeWidgetBase<StonecutterUpgrade> {
         if(this.isScrollBarActive()) {
             int offscreenRows = this.getOffscreenRows();
             float scrolledDelta = (float)scrollY / offscreenRows;
-            this.scrollOffs = Mth.clamp(this.scrollOffs - scrolledDelta, 0.0F, 1.0F);
+            this.scrollOffs = Math.clamp(this.scrollOffs - scrolledDelta, 0.0F, 1.0F);
             this.startIndex = (int)(this.scrollOffs * offscreenRows + 0.5) * 4;
         }
 

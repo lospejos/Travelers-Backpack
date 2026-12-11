@@ -49,7 +49,7 @@ public class AnvilUpgradeItem extends UpgradeItem {
 
     @Override
     public int getBarWidth(ItemStack pStack) {
-        return Mth.clamp(Math.round(13.0F - getAnvilDamage(pStack) * 13.0F / DURABILITY), 0, 13);
+        return Math.clamp(Math.round(13.0F - getAnvilDamage(pStack) * 13.0F / DURABILITY), 0, 13);
     }
 
     @Override
