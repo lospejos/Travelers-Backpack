@@ -4,6 +4,7 @@ import com.tiviacz.travelersbackpack.attachment.AttachmentUtils;
 import com.tiviacz.travelersbackpack.block.TravelersBackpackBlock;
 import com.tiviacz.travelersbackpack.compat.craftingtweaks.CraftingTweaksCompat;
 import com.tiviacz.travelersbackpack.compat.pneumonogravestones.PneumonoGravestonesCompat;
+import com.tiviacz.travelersbackpack.compat.replay.ReplayCompat;
 import com.tiviacz.travelersbackpack.compat.trinkets.BackpackTrinket;
 import com.tiviacz.travelersbackpack.compat.universalgraves.UniversalGravesCompat;
 import com.tiviacz.travelersbackpack.compat.vinurl.VinURLNetwork;
@@ -72,7 +73,7 @@ public class TravelersBackpack implements ModInitializer {
         ModNetwork.initServer();
         ModCommands.registerCommands();
         ModAdvancements.init();
-        EntityItemHandler.registerListeners();
+        //EntityItemHandler.registerListeners();
         LootHandler.registerListeners();
         RightClickHandler.registerListeners();
         SleepHandler.registerListener();
@@ -104,13 +105,15 @@ public class TravelersBackpack implements ModInitializer {
         pneumonoGravestonesLoaded = fabricLoader.isModLoaded("gravestones");
         if(pneumonoGravestonesLoaded) PneumonoGravestonesCompat.register();
 
-        polymorphLoaded = fabricLoader.isModLoaded("polymorph");
+        polymorphLoaded = fabricLoader.isModLoaded("polymorph") || fabricLoader.isModLoaded("polymorph_plus");
         trashSlotLoaded = fabricLoader.isModLoaded("trashslot");
         vinurlLoaded = fabricLoader.isModLoaded("vinurl");
         if(vinurlLoaded) VinURLNetwork.register();
 
         lambDynamicLightsLoaded = fabricLoader.isModLoaded("lambdynlights");
         mouseTweaksLoaded = fabricLoader.isModLoaded("mousetweaks");
+
+        ReplayCompat.init();
 
         //Fetch supporters
         Supporters.fetchSupporters();
@@ -144,5 +147,9 @@ public class TravelersBackpack implements ModInitializer {
 
     public static boolean isAnyGraveModInstalled() {
         return TravelersBackpack.universalGravesLoaded || TravelersBackpack.pneumonoGravestonesLoaded;
+    }
+
+    public static String getModVersion() {
+        return FabricLoader.getInstance().getModContainer(MODID).map(container -> container.getMetadata().getVersion().getFriendlyString()).orElse("unknown");
     }
 }

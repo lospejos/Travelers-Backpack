@@ -1,5 +1,7 @@
 package com.tiviacz.travelersbackpack.config;
 
+import com.google.common.collect.ArrayListMultimap;
+import com.google.common.collect.ImmutableListMultimap;
 import com.google.common.collect.Multimap;
 import com.tiviacz.travelersbackpack.TravelersBackpack;
 import com.tiviacz.travelersbackpack.init.ModItems;
@@ -52,6 +54,8 @@ public class TravelersBackpackConfig {
             public final ModConfigSpec.BooleanValue enableSleepingBag;
             public final ModConfigSpec.BooleanValue enableTanksUpgrade;
             public final ModConfigSpec.BooleanValue enableCraftingUpgrade;
+            public final ModConfigSpec.BooleanValue enableAnvilUpgrade;
+            public final ModConfigSpec.BooleanValue enableStonecutterUpgrade;
             public final ModConfigSpec.BooleanValue enableFurnaceUpgrade;
             public final ModConfigSpec.BooleanValue enableSmokerUpgrade;
             public final ModConfigSpec.BooleanValue enableBlastFurnaceUpgrade;
@@ -74,6 +78,12 @@ public class TravelersBackpackConfig {
 
                 enableCraftingUpgrade = builder
                         .define("enableCraftingUpgrade", true);
+
+                enableAnvilUpgrade = builder
+                        .define("enableAnvilUpgrade", true);
+
+                enableStonecutterUpgrade = builder
+                        .define("enableStonecutterUpgrade", true);
 
                 enableFurnaceUpgrade = builder
                         .define("enableFurnaceUpgrade", true);
@@ -214,12 +224,15 @@ public class TravelersBackpackConfig {
             public final ModConfigSpec.BooleanValue allowOnlyEquippedBackpack;
             public final ModConfigSpec.BooleanValue allowOpeningFromSlot;
             public final ModConfigSpec.BooleanValue preventMultiplePlayersAccess;
-            public final ModConfigSpec.BooleanValue invulnerableBackpack;
             public final ModConfigSpec.BooleanValue allowToolSwapping;
             public final ModConfigSpec.BooleanValue toolSlotsAcceptEverything;
             public final ModConfigSpec.ConfigValue<List<? extends String>> toolSlotsAcceptableItems;
             public final ModConfigSpec.ConfigValue<List<? extends String>> blacklistedItems;
             public final ModConfigSpec.BooleanValue allowShulkerBoxes;
+            public final ModConfigSpec.BooleanValue neverDespawn;
+            public final ModConfigSpec.BooleanValue fireResistant;
+            public final ModConfigSpec.BooleanValue explosionResistant;
+            public final ModConfigSpec.BooleanValue invulnerableBackpack;
             public final ModConfigSpec.BooleanValue voidProtection;
             public final ModConfigSpec.BooleanValue backpackDeathPlace;
             public final ModConfigSpec.BooleanValue backpackForceDeathPlace;
@@ -257,13 +270,25 @@ public class TravelersBackpackConfig {
                         .comment("Prevents more than one player from accessing the backpack at the same time when it's placed on the ground")
                         .define("preventMultiplePlayersAccess", false);
 
-                invulnerableBackpack = builder
-                        .comment("Backpack immune to any damage source (lava, fire), can't be destroyed, never disappears as floating item")
-                        .define("invulnerableBackpack", true);
-
                 allowToolSwapping = builder
                         .comment("Allows swapping tools between tool slots and the player’s inventory via a quick-swap menu")
                         .define("allowToolSwapping", true);
+
+                neverDespawn = builder
+                        .comment("Prevents the backpack from despawning when dropped on the ground")
+                        .define("neverDespawn", true);
+
+                fireResistant = builder
+                        .comment("Makes the backpack fire-resistant (won't burn in fire or lava)")
+                        .define("fireResistant", true);
+
+                explosionResistant = builder
+                        .comment("Makes the backpack explosion-resistant (won't be destroyed by explosions)")
+                        .define("explosionResistant", true);
+
+                invulnerableBackpack = builder
+                        .comment("Makes the backpack resistant to all types of damage (e.g., cactus damage). This also includes fire and explosions, but does not grant void protection")
+                        .define("invulnerableBackpack", true);
 
                 toolSlotsAcceptEverything = builder
                         .comment("Tool slots accept any item")
@@ -653,34 +678,54 @@ public class TravelersBackpackConfig {
             }
 
             //Container
-            loadItemsFromConfig(TravelersBackpackConfig.SERVER.backpackSettings.toolSlotsAcceptableItems.get(), ToolSlotItemHandler.TOOL_SLOTS_ACCEPTABLE_ITEMS);
-            loadItemsFromConfig(TravelersBackpackConfig.SERVER.backpackSettings.blacklistedItems.get(), BackpackSlotItemHandler.BLACKLISTED_ITEMS);
+            List<Item> toolSlotsAcceptableItems = new ArrayList<>();
+            List<Item> blacklistedItems = new ArrayList<>();
+            loadItemsFromConfig(TravelersBackpackConfig.SERVER.backpackSettings.toolSlotsAcceptableItems.get(), toolSlotsAcceptableItems);
+            loadItemsFromConfig(TravelersBackpackConfig.SERVER.backpackSettings.blacklistedItems.get(), blacklistedItems);
 
             //Spawns
-            loadItemsFromConfig(TravelersBackpackConfig.SERVER.world.overworldBackpacks.get(), ModItems.COMPATIBLE_OVERWORLD_BACKPACK_ENTRIES);
-            loadItemsFromConfig(TravelersBackpackConfig.SERVER.world.netherBackpacks.get(), ModItems.COMPATIBLE_NETHER_BACKPACK_ENTRIES);
+            List<Item> overworldBackpacks = new ArrayList<>();
+            List<Item> netherBackpacks = new ArrayList<>();
+            loadItemsFromConfig(TravelersBackpackConfig.SERVER.world.overworldBackpacks.get(), overworldBackpacks);
+            loadItemsFromConfig(TravelersBackpackConfig.SERVER.world.netherBackpacks.get(), netherBackpacks);
 
             //Abilities
-            loadItemsFromConfig(TravelersBackpackConfig.SERVER.backpackAbilities.allowedAbilities.get(), com.tiviacz.travelersbackpack.common.BackpackAbilities.ALLOWED_ABILITIES);
+            List<Item> allowedAbilities = new ArrayList<>();
+            loadItemsFromConfig(TravelersBackpackConfig.SERVER.backpackAbilities.allowedAbilities.get(), allowedAbilities);
 
             //Entities
-            loadEntityTypesFromConfig(Reference.ALLOWED_TYPE_ENTRIES, TravelersBackpackConfig.SERVER.world.possibleOverworldEntityTypes.get(), TravelersBackpackConfig.SERVER.world.possibleNetherEntityTypes.get());
+            List<EntityType> allowedTypeEntries = new ArrayList<>();
+            loadEntityTypesFromConfig(allowedTypeEntries, TravelersBackpackConfig.SERVER.world.possibleOverworldEntityTypes.get(), TravelersBackpackConfig.SERVER.world.possibleNetherEntityTypes.get());
 
             //Backpack Effects
-            loadBackpackEffectsFromConfig(TravelersBackpackConfig.SERVER.backpackAbilities.backpackEffects.get(), com.tiviacz.travelersbackpack.common.BackpackAbilities.BACKPACK_EFFECTS);
+            Multimap<Item, BackpackEffect> backpackEffects = ArrayListMultimap.create();
+            loadBackpackEffectsFromConfig(TravelersBackpackConfig.SERVER.backpackAbilities.backpackEffects.get(), backpackEffects);
 
             //Update allowed abilities if added effect
-            com.tiviacz.travelersbackpack.common.BackpackAbilities.getBackpackEffects().entries().stream().forEach(entry -> {
-                if(!com.tiviacz.travelersbackpack.common.BackpackAbilities.ALLOWED_ABILITIES.contains(entry.getKey())) {
-                    com.tiviacz.travelersbackpack.common.BackpackAbilities.ALLOWED_ABILITIES.add(entry.getKey());
+            List<Item> itemAbilities = new ArrayList<>(com.tiviacz.travelersbackpack.common.BackpackAbilities.ITEM_ABILITIES_LIST);
+            backpackEffects.entries().stream().forEach(entry -> {
+                if(!allowedAbilities.contains(entry.getKey())) {
+                    allowedAbilities.add(entry.getKey());
                 }
-                if(!com.tiviacz.travelersbackpack.common.BackpackAbilities.ITEM_ABILITIES_LIST.contains(entry.getKey())) {
-                    com.tiviacz.travelersbackpack.common.BackpackAbilities.ITEM_ABILITIES_LIST.add(entry.getKey());
+                if(!itemAbilities.contains(entry.getKey())) {
+                    itemAbilities.add(entry.getKey());
                 }
             });
 
             //Cooldowns
-            loadCooldownsFromConfig(TravelersBackpackConfig.SERVER.backpackAbilities.cooldowns.get(), com.tiviacz.travelersbackpack.common.BackpackAbilities.COOLDOWNS);
+            Map<Item, Cooldown> cooldowns = new HashMap<>();
+            loadCooldownsFromConfig(TravelersBackpackConfig.SERVER.backpackAbilities.cooldowns.get(), cooldowns);
+
+            //Replace lists (#1653)
+            ToolSlotItemHandler.TOOL_SLOTS_ACCEPTABLE_ITEMS = List.copyOf(toolSlotsAcceptableItems);
+            BackpackSlotItemHandler.BLACKLISTED_ITEMS = List.copyOf(blacklistedItems);
+            ModItems.COMPATIBLE_OVERWORLD_BACKPACK_ENTRIES = List.copyOf(overworldBackpacks);
+            ModItems.COMPATIBLE_NETHER_BACKPACK_ENTRIES = List.copyOf(netherBackpacks);
+            Reference.ALLOWED_TYPE_ENTRIES = List.copyOf(allowedTypeEntries);
+            com.tiviacz.travelersbackpack.common.BackpackAbilities.ALLOWED_ABILITIES = List.copyOf(allowedAbilities);
+            com.tiviacz.travelersbackpack.common.BackpackAbilities.ITEM_ABILITIES_LIST = List.copyOf(itemAbilities);
+            com.tiviacz.travelersbackpack.common.BackpackAbilities.BACKPACK_EFFECTS = ImmutableListMultimap.copyOf(backpackEffects);
+            com.tiviacz.travelersbackpack.common.BackpackAbilities.COOLDOWNS = Map.copyOf(cooldowns);
         }
     }
 
@@ -752,6 +797,8 @@ public class TravelersBackpackConfig {
         public static class ToolsOverlay {
             public final ModConfigSpec.BooleanValue swapOnClose;
             public final ModConfigSpec.BooleanValue showTooltip;
+            public final ModConfigSpec.BooleanValue displayEmptySlots;
+            public final ModConfigSpec.BooleanValue allowHotbarScrolling;
             public final ModConfigSpec.BooleanValue renderBackpackIconInCenter;
             public final ModConfigSpec.DoubleValue opacity;
             public final ModConfigSpec.IntValue offsetX;
@@ -767,6 +814,14 @@ public class TravelersBackpackConfig {
                 showTooltip = builder
                         .comment("Displays the full tooltip when hovering over an item in the tool belt. If false, only the item name is shown")
                         .define("showTooltip", false);
+
+                displayEmptySlots = builder
+                        .comment("The tool belt GUI will always display all the slots, even when empty")
+                        .define("displayEmptySlots", false);
+
+                allowHotbarScrolling = builder
+                        .comment("Allows to scroll through hotbar slots while the tool belt GUI is open")
+                        .define("allowHotbarScrolling", false);
 
                 renderBackpackIconInCenter = builder
                         .comment("Render backpack icon in the center of the tools overlay")

@@ -1,5 +1,6 @@
 package com.tiviacz.travelersbackpack.client.screens;
 
+import com.tiviacz.travelersbackpack.inventory.upgrades.anvil.AnvilWidget;
 import com.tiviacz.travelersbackpack.TravelersBackpack;
 import com.tiviacz.travelersbackpack.client.screens.buttons.*;
 import com.tiviacz.travelersbackpack.client.screens.widgets.*;
@@ -264,13 +265,13 @@ public class BackpackScreen extends AbstractBackpackScreen<BackpackBaseMenu> imp
     public void initButtons() {
         buttons.clear();
         int xOffset = 0;
-        if(getWrapper().getScreenID() == Reference.ITEM_SCREEN_ID) {
+        if(getWrapper().getOpenContext().isItem()) {
             if(!TravelersBackpack.enableIntegration()) {
                 buttons.add(new EquipButton(this, getWrapper().getBackpackSlotIndex() == getScreenPlayer().getInventory().getSelectedSlot()));
                 xOffset += 12;
             }
         }
-        if(getWrapper().getScreenID() == Reference.WEARABLE_SCREEN_ID && getWrapper().isOwner(getMenu().player)) {
+        if(getWrapper().getOpenContext().isEquipped() && getWrapper().isOwner(getMenu().player)) {
             buttons.add(new MoreButton(this));
 
             if(!TravelersBackpack.enableIntegration()) {
@@ -292,7 +293,7 @@ public class BackpackScreen extends AbstractBackpackScreen<BackpackBaseMenu> imp
                 buttons.remove(0);
             }
         }
-        if(getWrapper().getScreenID() == Reference.BLOCK_ENTITY_SCREEN_ID) {
+        if(getWrapper().getOpenContext().isBlockEntity()) {
             buttons.add(new MoreButton(this));
 
             if(wrapper.getSleepingBagColor() != -1) {
@@ -385,14 +386,25 @@ public class BackpackScreen extends AbstractBackpackScreen<BackpackBaseMenu> imp
     }
 
     @Override
+    public boolean mouseReleased(MouseButtonEvent event) {
+        Optional<GuiEventListener> child = getChildAt(event.x(), event.y());
+        if(child.isPresent()) {
+            if(child.get() instanceof UpgradeWidgetBase<?> upgradeWidgetBase) {
+                if(upgradeWidgetBase.isTabOpened() && child.get().mouseReleased(event)) {
+                    return true;
+                }
+            }
+        }
+        return super.mouseReleased(event);
+    }
+
+    @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         if(getChildAt(mouseX, mouseY).isPresent()) {
             GuiEventListener child = getChildAt(mouseX, mouseY).get();
-            if(child instanceof FilterUpgradeWidgetBase<?, ?> widget) {
-                if(widget.getUpgrade().isTagSelector()) {
-                    if(widget.mouseScrolled(mouseX, mouseY, scrollX, scrollY)) {
-                        return true;
-                    }
+            if(child instanceof UpgradeWidgetBase<?> upgradeWidgetBase) {
+                if(upgradeWidgetBase.isTabOpened() && child.mouseScrolled(mouseX, mouseY, scrollX, scrollY)) {
+                    return true;
                 }
             }
         }
@@ -401,6 +413,10 @@ public class BackpackScreen extends AbstractBackpackScreen<BackpackBaseMenu> imp
 
     @Override
     public boolean keyPressed(KeyEvent event) {
+        //Anvil Upgrade name field
+        if(!event.isEscape() && getFocused() instanceof AnvilWidget anvilWidget && anvilWidget.isFocused() && anvilWidget.keyPressed(event)) {
+            return true;
+        }
         if(KeybindHandler.SORT_BACKPACK.matches(event)) {
             ServerboundActionTagPacket.create(ServerboundActionTagPacket.SORTER, ContainerSorter.SORT_BACKPACK, KeyHelper.isShiftPressed());
             playUIClickSound();

@@ -26,7 +26,7 @@ import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
+import java.util.LinkedHashSet;
 
 public class InventoryActions {
     public static boolean transferContainerTank(TanksUpgrade upgrade, ItemStack stackIn, FluidTank tank, int slotIn) {
@@ -188,7 +188,7 @@ public class InventoryActions {
         return false;
     }
 
-    public static void playFluidSound(@Nullable Player player, List<Player> usingPlayers, SoundEvent soundEvent, boolean fill) {
+    public static void playFluidSound(@Nullable Player player, LinkedHashSet<Player> usingPlayers, SoundEvent soundEvent, boolean fill) {
         if(soundEvent == null) {
             if(fill) {
                 soundEvent = SoundEvents.BUCKET_FILL;
@@ -200,12 +200,12 @@ public class InventoryActions {
         if(player != null) {
             player.level().playSound(null, player.position().x(), player.position().y() + 0.5, player.position().z(), soundEvent, SoundSource.BLOCKS, 1.0F, 1.0F);
         } else if(!usingPlayers.isEmpty()) {
-            Player user = usingPlayers.get(0);
+            Player user = usingPlayers.getFirst();
             if(user.containerMenu instanceof BackpackBlockEntityMenu menu) {
                 Vec3 backpackPos = Vec3.atCenterOf(menu.getWrapper().getBackpackPos());
                 menu.player.level().playSound(null, backpackPos.x(), backpackPos.y() + 0.5, backpackPos.z(), soundEvent, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
-            if(user.containerMenu instanceof BackpackItemMenu menu && menu.getWrapper().getScreenID() == Reference.ITEM_SCREEN_ID && !menu.player.level().isClientSide()) {
+            if(user.containerMenu instanceof BackpackItemMenu menu && menu.getWrapper().getOpenContext().isItem() && !menu.player.level().isClientSide()) {
                 var vec3 = Vec3.atCenterOf(menu.player.blockPosition());
                 menu.player.level().playSound(null, vec3.x(), vec3.y(), vec3.z(), soundEvent, SoundSource.BLOCKS, 1.0F, 1.0F);
             }

@@ -109,8 +109,8 @@ public class AbstractSmeltingUpgrade<T> extends UpgradeBase<T> implements IEnabl
     public void syncClient(ItemStack backpack) {
         int slot = getDataHolderSlot();
         ItemContainerContents contents = backpack.get(ModDataComponents.UPGRADES);
-        int upgradesSize = backpack.get(ModDataComponents.UPGRADE_SLOTS);
         if(contents == null) return;
+        int upgradesSize = backpack.get(ModDataComponents.UPGRADE_SLOTS);
         NonNullList<ItemStack> stacks = ContainerContentsHelper.getItems(contents, upgradesSize);
         if(slot >= stacks.size()) return;
         ItemStack stack = stacks.get(slot);
@@ -143,7 +143,7 @@ public class AbstractSmeltingUpgrade<T> extends UpgradeBase<T> implements IEnabl
             }
         }
 
-        if((player != null && player.containerMenu instanceof BackpackBaseMenu) || getUpgradeManager().getWrapper().getScreenID() == Reference.BLOCK_ENTITY_SCREEN_ID) {
+        if((player != null && player.containerMenu instanceof BackpackBaseMenu) || getUpgradeManager().getWrapper().getOpenContext().isBlockEntity()) {
             if(level instanceof ServerLevel serverLevel) {
                 tickSmelting(serverLevel);
             }
@@ -396,7 +396,7 @@ public class AbstractSmeltingUpgrade<T> extends UpgradeBase<T> implements IEnabl
             protected void onContentsChanged(int slot) {
                 updateDataHolderUnchecked(dataHolderStack -> setSlotChanged(dataHolderStack, slot, getStackInSlot(slot)));
 
-                if(getUpgradeManager().getWrapper().getScreenID() == Reference.WEARABLE_SCREEN_ID) {
+                if(!getUpgradeManager().getWrapper().getOpenContext().isItem()) {
                     checkCooking(AbstractSmeltingUpgrade.this.serverLevel.get(), false);
                 }
             }

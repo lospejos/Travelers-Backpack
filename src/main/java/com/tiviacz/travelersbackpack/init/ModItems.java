@@ -23,7 +23,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class ModItems {
@@ -106,11 +105,13 @@ public class ModItems {
     public static Item NETHERITE_TIER_UPGRADE;
     public static Item TANKS_UPGRADE;
     public static Item CRAFTING_UPGRADE;
+    public static Item STONECUTTER_UPGRADE;
     public static Item FURNACE_UPGRADE;
     public static Item SMOKER_UPGRADE;
     public static Item BLAST_FURNACE_UPGRADE;
     public static Item PICKUP_UPGRADE;
     public static Item MAGNET_UPGRADE;
+    public static Item ANVIL_UPGRADE;
     public static Item JUKEBOX_UPGRADE;
     public static Item VOID_UPGRADE;
     public static Item FEEDING_UPGRADE;
@@ -123,7 +124,7 @@ public class ModItems {
     public static void init() {
         STANDARD_TRAVELERS_BACKPACK = Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "standard"), new TravelersBackpackItem(new Item.Properties().setId(resourceKey("standard")), ModBlocks.STANDARD_TRAVELERS_BACKPACK));
 
-        NETHERITE_TRAVELERS_BACKPACK = Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "netherite"), new TravelersBackpackItem(new Item.Properties().setId(resourceKey("netherite")), ModBlocks.NETHERITE_TRAVELERS_BACKPACK));
+        NETHERITE_TRAVELERS_BACKPACK = Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "netherite"), new TravelersBackpackItem(new Item.Properties().fireResistant().setId(resourceKey("netherite")), ModBlocks.NETHERITE_TRAVELERS_BACKPACK));
         DIAMOND_TRAVELERS_BACKPACK = Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "diamond"), new TravelersBackpackItem(new Item.Properties().setId(resourceKey("diamond")), ModBlocks.DIAMOND_TRAVELERS_BACKPACK));
         GOLD_TRAVELERS_BACKPACK = Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "gold"), new TravelersBackpackItem(new Item.Properties().setId(resourceKey("gold")), ModBlocks.GOLD_TRAVELERS_BACKPACK));
         EMERALD_TRAVELERS_BACKPACK = Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "emerald"), new TravelersBackpackItem(new Item.Properties().setId(resourceKey("emerald")), ModBlocks.EMERALD_TRAVELERS_BACKPACK));
@@ -198,11 +199,13 @@ public class ModItems {
         NETHERITE_TIER_UPGRADE = Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "netherite_tier_upgrade"), new TierUpgrade(new Item.Properties().stacksTo(16).setId(resourceKey("netherite_tier_upgrade")), TierUpgrade.Upgrade.NETHERITE_TIER_UPGRADE));
         TANKS_UPGRADE = Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "tanks_upgrade"), new TanksUpgradeItem(new Item.Properties().stacksTo(16).setId(resourceKey("tanks_upgrade"))));
         CRAFTING_UPGRADE = Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "crafting_upgrade"), new CraftingUpgradeItem(new Item.Properties().stacksTo(16).setId(resourceKey("crafting_upgrade"))));
+        STONECUTTER_UPGRADE = Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "stonecutter_upgrade"), new StonecutterUpgradeItem(new Item.Properties().stacksTo(16).setId(resourceKey("stonecutter_upgrade"))));
         FURNACE_UPGRADE = Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "furnace_upgrade"), new FurnaceUpgradeItem(new Item.Properties().stacksTo(16).setId(resourceKey("furnace_upgrade"))));
         SMOKER_UPGRADE = Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "smoker_upgrade"), new SmokerUpgradeItem(new Item.Properties().stacksTo(16).setId(resourceKey("smoker_upgrade"))));
         BLAST_FURNACE_UPGRADE = Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "blast_furnace_upgrade"), new BlastFurnaceUpgradeItem(new Item.Properties().stacksTo(16).setId(resourceKey("blast_furnace_upgrade"))));
         PICKUP_UPGRADE = Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "pickup_upgrade"), new PickupUpgradeItem(new Item.Properties().stacksTo(16).setId(resourceKey("pickup_upgrade"))));
         MAGNET_UPGRADE = Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "magnet_upgrade"), new MagnetUpgradeItem(new Item.Properties().stacksTo(16).setId(resourceKey("magnet_upgrade"))));
+        ANVIL_UPGRADE = Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "anvil_upgrade"), new AnvilUpgradeItem(new Item.Properties().stacksTo(16).setId(resourceKey("anvil_upgrade"))));
         JUKEBOX_UPGRADE = Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "jukebox_upgrade"), new JukeboxUpgradeItem(new Item.Properties().stacksTo(16).setId(resourceKey("jukebox_upgrade"))));
         VOID_UPGRADE = Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "void_upgrade"), new VoidUpgradeItem(new Item.Properties().stacksTo(16).setId(resourceKey("void_upgrade"))));
         FEEDING_UPGRADE = Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "feeding_upgrade"), new FeedingUpgradeItem(new Item.Properties().stacksTo(16).setId(resourceKey("feeding_upgrade"))));
@@ -219,12 +222,12 @@ public class ModItems {
         return ResourceKey.create(Registries.ITEM, resourceLocation(name));
     }
 
-    public static final List<Item> COMPATIBLE_OVERWORLD_BACKPACK_ENTRIES = new ArrayList<>();
-    public static final List<Item> COMPATIBLE_NETHER_BACKPACK_ENTRIES = new ArrayList<>();
+    public static List<Item> COMPATIBLE_OVERWORLD_BACKPACK_ENTRIES = List.of();
+    public static List<Item> COMPATIBLE_NETHER_BACKPACK_ENTRIES = List.of();
 
     public static void registerItemFluidStorage() {
         FluidStorage.ITEM.registerForItems((stack, context) -> {
-                    BackpackWrapper wrapper = BackpackWrapper.fromStack(stack);
+                    BackpackWrapper wrapper = BackpackWrapper.fromStackFluidAccess(stack);
                     if(wrapper.getUpgradeManager().getUpgrade(TanksUpgrade.class).isPresent()) {
                         return new CombinedSlottedStorage<FluidVariant, SlottedStorage<FluidVariant>>(List.of(new FluidStorageItemWrapper(context, true), new FluidStorageItemWrapper(context, false)));
                     }

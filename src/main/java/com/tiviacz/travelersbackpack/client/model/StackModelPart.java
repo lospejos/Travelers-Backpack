@@ -16,16 +16,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class StackModelPart extends BackpackModelPart {
-    private final ItemModelResolver resolver;
-    private final ItemStackRenderState upper;
-    private final ItemStackRenderState lower;
-
-    public StackModelPart() {
-        this.resolver = Minecraft.getInstance().getItemModelResolver();
-        this.upper = new ItemStackRenderState();
-        this.lower = new ItemStackRenderState();
-    }
-
     public List<ItemStack> prepare(ItemStack stack) {
         if(stack.has(ModDataComponents.TOOLS_CONTAINER)) {
             return new ArrayList<>(stack.get(ModDataComponents.TOOLS_CONTAINER).nonEmptyItemCopyStream().toList());
@@ -43,6 +33,8 @@ public class StackModelPart extends BackpackModelPart {
 
     public void render(List<ItemStack> tools, PoseStack poseStack, SubmitNodeCollector collector, int pPackedLight, int pPackedOverlay) {
         if(tools.isEmpty()) return;
+
+        ItemModelResolver resolver = Minecraft.getInstance().getItemModelResolver();
 
         ItemStack toolUpper = tools.get(0);
         ItemStack toolLower = ItemStack.EMPTY;
@@ -63,6 +55,7 @@ public class StackModelPart extends BackpackModelPart {
             poseStack.rotateDegrees(Axis.XP, 180F);
             poseStack.scale(0.50F, 0.50F, 0.50F);
 
+            ItemStackRenderState upper = new ItemStackRenderState();
             resolver.updateForTopItem(upper, toolUpper, getDisplayContext(toolUpper), null, null, 0);
             upper.submit(poseStack, collector, pPackedLight, pPackedOverlay, 0);
 
@@ -79,6 +72,7 @@ public class StackModelPart extends BackpackModelPart {
             poseStack.rotateDegrees(Axis.ZP, 45F);
             poseStack.scale(0.50F, 0.50F, 0.50F);
 
+            ItemStackRenderState lower = new ItemStackRenderState();
             resolver.updateForTopItem(lower, toolLower, getDisplayContext(toolLower), null, null, 0);
             lower.submit(poseStack, collector, pPackedLight, pPackedOverlay, 0);
 

@@ -13,8 +13,8 @@ import com.tiviacz.travelersbackpack.init.ModDataComponents;
 import com.tiviacz.travelersbackpack.init.ModItems;
 import com.tiviacz.travelersbackpack.inventory.handler.ItemStackHandler;
 import com.tiviacz.travelersbackpack.inventory.handler.StorageAccessWrapper;
+import com.tiviacz.travelersbackpack.inventory.menu.AbstractBackpackMenu;
 import com.tiviacz.travelersbackpack.inventory.menu.BackpackBaseMenu;
-import com.tiviacz.travelersbackpack.inventory.menu.BackpackItemMenu;
 import com.tiviacz.travelersbackpack.inventory.menu.slot.BackpackSlotItemHandler;
 import com.tiviacz.travelersbackpack.inventory.menu.slot.ToolSlotItemHandler;
 import com.tiviacz.travelersbackpack.inventory.sorter.SortSelector;
@@ -22,6 +22,7 @@ import com.tiviacz.travelersbackpack.inventory.upgrades.IEnable;
 import com.tiviacz.travelersbackpack.inventory.upgrades.ITickableUpgrade;
 import com.tiviacz.travelersbackpack.inventory.upgrades.UpgradeBase;
 import com.tiviacz.travelersbackpack.inventory.upgrades.smelting.FurnaceUpgrade;
+import com.tiviacz.travelersbackpack.inventory.upgrades.stonecutter.StonecutterUpgrade;
 import com.tiviacz.travelersbackpack.inventory.upgrades.tanks.TanksUpgrade;
 import com.tiviacz.travelersbackpack.item.SleepingBagItem;
 import com.tiviacz.travelersbackpack.item.upgrade.TanksUpgradeItem;
@@ -31,7 +32,6 @@ import com.tiviacz.travelersbackpack.util.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
@@ -40,6 +40,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DyedItemColor;
@@ -47,29 +48,29 @@ import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 public class BackpackWrapper {
-    public static final BackpackWrapper DUMMY = new BackpackWrapper(ModItems.STANDARD_TRAVELERS_BACKPACK.getDefaultInstance(), Reference.BLOCK_ENTITY_SCREEN_ID, null, null);
+    public static final BackpackWrapper DUMMY = new BackpackWrapper(ModItems.STANDARD_TRAVELERS_BACKPACK.getDefaultInstance(), OpenContext.BLOCK_ENTITY, (Level)null);
 
     protected ItemStack stack;
-    private ItemStackHandler inventory;
-    private ItemStackHandler upgrades;
-    private ItemStackHandler tools;
+    private ItemStackHandler inventory = new ItemStackHandler(0);
+    private ItemStackHandler upgrades = new ItemStackHandler(0);
+    private ItemStackHandler tools = new ItemStackHandler(0);
 
-    public ItemStackHandler upgradesTracker;
-
-    private final UpgradeManager upgradeManager;
-    private Player owner;
-    public ArrayList<Player> playersUsing = new ArrayList<>();
-    protected Level level;
-    private final int screenID;
+    private UpgradeManager upgradeManager = new UpgradeManager();
+    private final LinkedHashSet<Player> playersUsing = new LinkedHashSet<>();
+    private final OpenContext openContext;
     private long tanksCapacity = 0;
-    public int index = -1;
+    private int index = -1;
+
+    @Nullable
+    private UUID owner = null;
+    private Supplier<@Nullable Level> levelSupplier = () -> null;
+    private Supplier<@Nullable BlockPos> backpackPosSupplier = () -> null;
 
     //Storage, Upgrades, Tools
     //0 - off, 1 - on
@@ -79,62 +80,86 @@ public class BackpackWrapper {
     };
     public Runnable abilityHandler = () -> {
     };
-    public BlockPos backpackPos;
+
+    private boolean skipStorageSave;
+    private boolean storageChanged;
 
     public static final int STORAGE_ID = 0;
     public static final int UPGRADES_ID = 1;
     public static final int TOOLS_ID = 2;
 
-    public BackpackWrapper(ItemStack stack, int screenID, @Nullable Player player, @Nullable Level level, int index) {
-        this(stack, screenID, player, level);
+    //Equipped
+    public BackpackWrapper(ItemStack stack, OpenContext openContext, @Nullable Player player) {
+        this(stack, openContext, player, -1);
+    }
+
+    //Item in slot
+    public BackpackWrapper(ItemStack stack, OpenContext openContext, @Nullable Player player, int index) {
+        this(stack, openContext, player, player == null ? null : player.level(), new int[]{1, 1, 1});
+        //Index argument to disable slot with backpack
         this.index = index;
     }
 
-    public BackpackWrapper(ItemStack stack, int screenID, @Nullable Player player, @Nullable Level level) {
-        this(stack, screenID, player, level, new int[]{1, 1, 1});
+    //Block Entity
+    public BackpackWrapper(ItemStack stack, OpenContext openContext, @Nullable Level level) {
+        this(stack, openContext, null, level, new int[]{1, 1, 1});
     }
 
-    public BackpackWrapper(ItemStack stack, int screenID, @Nullable Player player, @Nullable Level level, int[] dataLoad) {
+    //Custom data context
+    public BackpackWrapper(ItemStack stack, OpenContext openContext, @Nullable Player player, @Nullable Level level, int[] dataLoad) {
         if(player != null) {
-            this.playersUsing.add(player);
+            addUser(player);
+            setLevel(player::level);
+            setBackpackPos(player::blockPosition);
+        } else {
+            setLevel(() -> level);
         }
-        if(screenID == Reference.WEARABLE_SCREEN_ID) {
+        if(openContext.isEquipped() && player != null) {
             this.setBackpackOwner(player);
         }
-
-        this.stack = stack;
 
         initializeSleepingBag(stack);
         if(!isSizeInitialized(stack)) {
             initializeSize(stack);
         }
 
-        this.screenID = screenID;
-        this.level = level;
+        this.stack = stack;
+        this.openContext = openContext;
         this.dataLoad = dataLoad;
 
+        if(getLevel() == null && openContext.isBlockEntity()) {
+            return;
+        }
+        this.loadBackpackData();
+    }
+
+    public void loadBackpackData() {
         this.loadHandlers();
         this.setBackpackTankCapacity();
         this.upgradeManager = new UpgradeManager(this);
 
-        if(upgrades != null) {
-            if(!this.stack.has(ModDataComponents.RENDER_INFO)) {
-                this.setRenderInfo(RenderInfo.EMPTY.compoundTag());
-            }
+        if(!this.stack.has(ModDataComponents.RENDER_INFO)) {
+            this.setRenderInfo(RenderInfo.EMPTY.compoundTag());
+        }
 
-            if(stack.has(ModDataComponents.STARTER_UPGRADES)) {
-                ItemContainerContents upgrades = stack.get(ModDataComponents.STARTER_UPGRADES);
-                if(upgrades != null) {
-                    upgrades.nonEmptyItemCopyStream().forEach(this::setStarterUpgrade);
-                    stack.remove(ModDataComponents.STARTER_UPGRADES);
-                }
+        if(getLevel() != null && this.dataLoad[UPGRADES_ID] == 1 && stack.has(ModDataComponents.STARTER_UPGRADES)) {
+            ItemContainerContents upgrades = stack.get(ModDataComponents.STARTER_UPGRADES);
+            if(upgrades != null) {
+                upgrades.nonEmptyItemCopyStream().forEach(this::setStarterUpgrade);
+                stack.remove(ModDataComponents.STARTER_UPGRADES);
+                this.upgradeManager.updateUpgrades();
             }
         }
     }
 
     //Create wrapper from the Backpack Stack
     public static BackpackWrapper fromStack(ItemStack backpackStack) {
-        return new BackpackWrapper(backpackStack, Reference.ITEM_SCREEN_ID, null, null);
+        return new BackpackWrapper(backpackStack, OpenContext.ITEM, (Level)null);
+    }
+
+    //Create wrapper with upgrades only for fluid API
+    public static BackpackWrapper fromStackFluidAccess(ItemStack backpackStack) {
+        return new BackpackWrapper(backpackStack, OpenContext.ITEM, null, null, AttachmentUtils.UPGRADES_ONLY.get());
     }
 
     public void setBackpackStack(ItemStack backpack) {
@@ -143,6 +168,7 @@ public class BackpackWrapper {
         //Update client tanks if present
         getUpgradeManager().getUpgrade(TanksUpgrade.class).ifPresent(tanksUpgrade -> tanksUpgrade.syncClients(backpack));
         getUpgradeManager().getUpgrade(FurnaceUpgrade.class).ifPresent(furnaceUpgrade -> furnaceUpgrade.syncClient(backpack));
+        getUpgradeManager().getUpgrade(StonecutterUpgrade.class).ifPresent(stonecutterUpgrade -> stonecutterUpgrade.syncClient(backpack));
         //Update Sleeping Bag after detachment
         setSleepingBagColor(backpack.getOrDefault(ModDataComponents.SLEEPING_BAG_COLOR, DyeColor.RED.getId()));
     }
@@ -156,37 +182,73 @@ public class BackpackWrapper {
     }
 
     public void setBackpackOwner(Player player) {
-        this.owner = player;
+        this.owner = player.getUUID();
     }
 
     @Nullable
     public Player getBackpackOwner() {
-        return this.owner;
+        Level level = getLevel();
+        if(level == null || this.owner == null) {
+            return null;
+        }
+        return level.getPlayerByUUID(this.owner);
     }
 
-    public ArrayList<Player> getPlayersUsing() {
+    public LinkedHashSet<Player> getPlayersUsing() {
         return this.playersUsing;
     }
 
     public void addUser(Player player) {
-        if(!this.playersUsing.contains(player)) {
-            this.playersUsing.add(player);
+        this.playersUsing.add(player);
+    }
+
+    public void invalidateUser(Player player, AbstractBackpackMenu closingMenu) {
+        //Client side fix to prevent breaking screen while viewing JEI recipes, can't think of other solution as of now
+        if(player.level().isClientSide() && player.containerMenu == closingMenu) {
+            return;
         }
+        if(player.containerMenu instanceof AbstractBackpackMenu menu && menu != closingMenu && menu.getWrapper() == this) {
+            return;
+        }
+        this.playersUsing.remove(player);
     }
 
-    public void setLevel(Level level) {
-        this.level = level;
+    public void invalidateUserDirect(Player player) {
+        this.playersUsing.remove(player);
     }
 
+    public void setLevel(Supplier<Level> levelSupplier) {
+        this.levelSupplier = levelSupplier;
+    }
+
+    @Nullable
     public Level getLevel() {
-        return this.level;
+        return this.levelSupplier.get();
     }
 
+    @Nullable
     public ServerLevel getServerLevel() {
-        if(this.level instanceof ServerLevel serverLevel) {
+        if(this.getLevel() instanceof ServerLevel serverLevel) {
             return serverLevel;
         }
         return null;
+    }
+
+    public void setBackpackPos(Supplier<BlockPos> pos) {
+        this.backpackPosSupplier = pos;
+    }
+
+    @Nullable
+    public BlockPos getBackpackPos() {
+        return this.backpackPosSupplier.get();
+    }
+
+    public Optional<ContainerLevelAccess> getContainerLevelAccess() {
+        if(getLevel() == null || getBackpackPos() == null) {
+            return Optional.empty();
+        } else {
+            return Optional.of(ContainerLevelAccess.create(getLevel(), getBackpackPos()));
+        }
     }
 
     public ItemStackHandler loadHandler(DataComponentType<ItemContainerContents> data, int defaultSize, int dataId, BiFunction<NonNullList<ItemStack>, Integer, ItemStackHandler> handlerFunction) {
@@ -215,7 +277,6 @@ public class BackpackWrapper {
 
     public void loadUpgrades() {
         this.upgrades = loadHandler(ModDataComponents.UPGRADES, getUpgradesSize(), UPGRADES_ID, this::createUpgradeHandler);
-        this.upgradesTracker = loadHandler(ModDataComponents.UPGRADES, getUpgradesSize(), UPGRADES_ID, (stacks, data) -> new ItemStackHandler(stacks));
     }
 
     public void loadTools() {
@@ -233,14 +294,10 @@ public class BackpackWrapper {
     }
 
     public void setStarterUpgrade(ItemStack upgrade) {
-        if(this.level == null) {
-            return;
-        }
-        if(upgrade.getItem().isEnabled(this.level.enabledFeatures())) {
+        if(upgrade.getItem().isEnabled(this.getLevel().enabledFeatures())) {
             for(int i = 0; i < this.upgrades.getSlots(); i++) {
                 if(this.upgrades.getStackInSlot(i).isEmpty()) {
                     this.upgrades.setStackInSlot(i, upgrade);
-                    this.upgradesTracker.setStackInSlot(i, upgrade);
 
                     if(upgrade.getItem() instanceof TanksUpgradeItem) {
                         this.updateRenderInfo(TanksUpgradeItem::writeToRenderData);
@@ -287,20 +344,6 @@ public class BackpackWrapper {
         return this.upgradeManager;
     }
 
-    @Nullable
-    public RegistryAccess getRegistryAccess() {
-        if(level != null) {
-            return level.registryAccess();
-        }
-        if(!playersUsing.isEmpty() && playersUsing.get(0).level().registryAccess() != null) {
-            return playersUsing.get(0).level().registryAccess();
-        }
-        if(RegistryHelper.getRegistryAccess().isPresent()) {
-            return RegistryHelper.getRegistryAccess().get();
-        }
-        return null;
-    }
-
     public <T extends UpgradeBase<T>> Optional<T> getUpgrade(Class<T> upgradeClass) {
         return this.getUpgradeManager().getUpgrade(upgradeClass);
     }
@@ -313,8 +356,8 @@ public class BackpackWrapper {
         return this.stack.getOrDefault(ModDataComponents.SLOTS, Slots.EMPTY).memory();
     }
 
-    public int getScreenID() {
-        return this.screenID;
+    public OpenContext getOpenContext() {
+        return this.openContext;
     }
 
     public Component getBackpackScreenTitle() {
@@ -364,14 +407,6 @@ public class BackpackWrapper {
 
     public long getBackpackTankCapacity() {
         return this.tanksCapacity;
-    }
-
-    public void setBackpackPos(BlockPos pos) {
-        this.backpackPos = pos;
-    }
-
-    public BlockPos getBackpackPos() {
-        return this.backpackPos;
     }
 
     public void setBackpackTankCapacity() {
@@ -485,18 +520,18 @@ public class BackpackWrapper {
 
     public void sendDataToClients(DataComponentType... dataComponentTypes) {
         //Other methods sync data for block entities
-        if(getScreenID() == Reference.BLOCK_ENTITY_SCREEN_ID) return;
+        if(getOpenContext().isBlockEntity()) return;
 
         //Sync stack in slot or hand
-        if(getScreenID() == Reference.ITEM_SCREEN_ID && !getPlayersUsing().stream().filter(p -> !p.level().isClientSide()).toList().isEmpty()) {
-            int slotIndex = this.index == -1 ? getPlayersUsing().get(0).getInventory().getSelectedSlot() : this.index;
-            PacketDistributor.sendToPlayer((ServerPlayer)this.getPlayersUsing().get(0), new ClientboundSyncItemStackPacket(getPlayersUsing().get(0).getId(), slotIndex, getBackpackStack().typeHolder(), ItemStackUtils.createDataComponentMap(getBackpackStack(), dataComponentTypes)));
+        if(getOpenContext().isItem() && getPlayersUsing().stream().anyMatch(p -> !p.level().isClientSide())) {
+            int slotIndex = this.index == -1 ? getPlayersUsing().getFirst().getInventory().getSelectedSlot() : this.index;
+            PacketDistributor.sendToPlayer((ServerPlayer)this.getPlayersUsing().getFirst(), new ClientboundSyncItemStackPacket(getPlayersUsing().getFirst().getId(), slotIndex, getBackpackStack().typeHolder(), ItemStackUtils.createDataComponentMap(getBackpackStack(), dataComponentTypes)));
             return;
         }
         //Sync stack equipped in back slot
         if(TravelersBackpack.enableIntegration()) {
             //Sync backpack data on clients differently for integration, because of the way backpacks are handled
-            if(getScreenID() == Reference.WEARABLE_SCREEN_ID && !getPlayersUsing().stream().filter(p -> !p.level().isClientSide()).toList().isEmpty()) {
+            if(getOpenContext().isEquipped() && getPlayersUsing().stream().anyMatch(p -> !p.level().isClientSide())) {
                 for(Player player : getPlayersUsing()) {
                     if(((ServerPlayer)player).connection == null) continue; //?
                     PacketDistributor.sendToPlayer((ServerPlayer)player, new ClientboundSyncItemStackPacket(player.getId(), -1, getBackpackStack().typeHolder(), ItemStackUtils.createDataComponentMap(getBackpackStack(), dataComponentTypes)));
@@ -507,13 +542,18 @@ public class BackpackWrapper {
         //Sync attachment stack
         if(getBackpackOwner() != null) {
             DataComponentMap.Builder mapBuilder = DataComponentMap.builder();
-            ItemStack serverDataHolder = AttachmentUtils.getWearingBackpack(getBackpackOwner()).copy();
-            ItemStack serverDataHolderCopy = ItemStackUtils.reduceSize(serverDataHolder);
+            ItemStack serverDataHolder = AttachmentUtils.getWearingBackpack(getBackpackOwner());
+
+            //Reduce size only if heavy data is synced
+            List<DataComponentType> types = Arrays.asList(dataComponentTypes);
+            if(types.contains(ModDataComponents.BACKPACK_CONTAINER) || types.contains(ModDataComponents.SLOTS)) {
+                serverDataHolder = ItemStackUtils.reduceSize(serverDataHolder);
+            }
             for(DataComponentType type : dataComponentTypes) {
-                if(!serverDataHolderCopy.has(type)) {
+                if(!serverDataHolder.has(type)) {
                     continue;
                 }
-                mapBuilder.set(type, serverDataHolderCopy.get(type));
+                mapBuilder.set(type, serverDataHolder.get(type));
             }
             if(getBackpackOwner() instanceof ServerPlayer serverPlayer && serverPlayer.connection == null) return; //?
             AttachmentUtils.getAttachment(getBackpackOwner()).ifPresent(data -> data.synchronise(mapBuilder.build(), getBackpackOwner()));
@@ -530,6 +570,10 @@ public class BackpackWrapper {
         return new ItemStackHandler(stacks) {
             @Override
             protected void onContentsChanged(int slot) {
+                if(BackpackWrapper.this.skipStorageSave && dataId == STORAGE_ID) {
+                    BackpackWrapper.this.storageChanged = true;
+                    return;
+                }
                 setSlotChanged(slot, getStackInSlot(slot), dataId);
 
                 if(dataId == TOOLS_ID) {
@@ -542,7 +586,7 @@ public class BackpackWrapper {
 
             @Override
             public boolean isItemValid(int slot, ItemStack stack) {
-                if(dataId == 2) {
+                if(dataId == TOOLS_ID) {
                     return ToolSlotItemHandler.isValid(stack);
                 }
                 return BackpackSlotItemHandler.isItemValid(stack);
@@ -564,6 +608,27 @@ public class BackpackWrapper {
         }
     }
 
+    public void batchStorageUpdate(Runnable action) {
+        this.skipStorageSave = true;
+        this.storageChanged = false;
+        try {
+            action.run();
+        } finally {
+            this.skipStorageSave = false;
+            if(this.storageChanged) this.saveStorage();
+        }
+    }
+
+    public void saveStorage() {
+        if(this.dataLoad[STORAGE_ID] == 0) return;
+        NonNullList<ItemStack> items = NonNullList.withSize(this.inventory.getSlots(), ItemStack.EMPTY);
+        for(int i = 0; i < items.size(); i++) {
+            items.set(i, this.inventory.getStackInSlot(i));
+        }
+        this.stack.set(ModDataComponents.BACKPACK_CONTAINER, ItemContainerContents.fromItems(items));
+        this.saveHandler.run();
+    }
+
     public void applyLowestTickInterval() {
         int minimalTickInterval = 100;
         for(int i = 0; i < this.upgrades.getSlots(); i++) {
@@ -580,7 +645,7 @@ public class BackpackWrapper {
     }
 
     public void updateMinimalTickInterval(ItemStack newStack) {
-        if(level != null && level.isClientSide()) return;
+        if(this.getLevel() != null && this.getLevel().isClientSide()) return;
 
         boolean applyLowestTickInterval = false;
         if(newStack.getItem() instanceof UpgradeItem upgradeItem) {
@@ -620,7 +685,7 @@ public class BackpackWrapper {
 
                 //Menu and screen updates
                 if(!getPlayersUsing().isEmpty()) {
-                    getUpgradeManager().detectedChange(upgradesTracker, slot);
+                    getUpgradeManager().detectedChange();
                 }
 
                 updateMinimalTickInterval(getStackInSlot(slot));
@@ -723,7 +788,7 @@ public class BackpackWrapper {
     }
 
     public void requestScreenUpdate() {
-        if(!getPlayersUsing().isEmpty() && !getPlayersUsing().stream().filter(player -> player.level().isClientSide()).toList().isEmpty()) {
+        if(getPlayersUsing().stream().anyMatch(player -> player.level().isClientSide())) {
             if(Minecraft.getInstance().gui.screen() instanceof BackpackScreen screen) {
                 screen.updateScreen(false);
             }
@@ -766,16 +831,17 @@ public class BackpackWrapper {
 
     @Nullable
     public static BackpackWrapper getBackpackWrapper(Player player, ItemStack backpack, int[] dataLoad) {
-        if(AttachmentUtils.isWearingBackpack(player)) {
-            if(player.containerMenu instanceof BackpackItemMenu menu && menu.getWrapper().getScreenID() == Reference.WEARABLE_SCREEN_ID) {
+        //Callers already check if player is wearing the backpack
+        if(!backpack.isEmpty()) {
+            if(player.containerMenu instanceof AbstractBackpackMenu menu && menu.getWrapper().getOpenContext().isEquipped()) {
                 return menu.getWrapper();
             } else {
                 for(Player otherPlayer : player.level().players()) {
-                    if(otherPlayer.containerMenu instanceof BackpackItemMenu menu && menu.getWrapper().isOwner(player) && menu.getWrapper().getScreenID() == Reference.WEARABLE_SCREEN_ID) {
+                    if(otherPlayer.containerMenu instanceof AbstractBackpackMenu menu && menu.getWrapper().isOwner(player) && menu.getWrapper().getOpenContext().isEquipped()) {
                         return menu.getWrapper();
                     }
                 }
-                return new BackpackWrapper(backpack, Reference.WEARABLE_SCREEN_ID, player, player.level(), dataLoad);
+                return new BackpackWrapper(backpack, OpenContext.EQUIPPED, player, player.level(), dataLoad);
             }
         }
         return null;
@@ -786,42 +852,19 @@ public class BackpackWrapper {
             if(TravelersBackpack.enableIntegration()) return;
         }
 
-        if(player.isAlive() && AttachmentUtils.isWearingBackpack(player)) {
+        //Stack comes from the back slot, so player is wearing the backpack
+        if(player.isAlive() && !stack.isEmpty()) {
             int ticks = (int)player.level().getGameTime();
-            if(BackpackAbilities.isOnList(BackpackAbilities.ITEM_ABILITIES_LIST, AttachmentUtils.getWearingBackpack(player))) {
+            if(BackpackAbilities.ITEM_ABILITIES_LIST.contains(stack.getItem())) {
                 if(BackpackAbilities.isAbilityEnabledInConfig(stack)) {
                     if(stack.getOrDefault(ModDataComponents.ABILITY_ENABLED, TravelersBackpackConfig.SERVER.backpackAbilities.forceAbilityEnabled.get())) {
                         boolean decreaseCooldown = BackpackAbilities.ABILITIES.abilityTick(stack, player);
-                        if(stack.getOrDefault(ModDataComponents.COOLDOWN, 0) > 0) {
-                            BackpackWrapper wrapper;
-                            if(ticks % 100 == 0) {
-                                if(decreaseCooldown) {
-                                    wrapper = AttachmentUtils.getBackpackWrapper(player, stack, AttachmentUtils.NO_ITEMS.get());
-                                    if(wrapper == null) return; //Carpet mod fix
-                                    int cooldown = wrapper.getCooldown();
-                                    if(player.level().isClientSide()) return;
-                                    if(cooldown - 100 < 0) {
-                                        wrapper.setCooldown(0);
-                                    } else {
-                                        wrapper.setCooldown(cooldown - 100);
-                                    }
-                                }
-                            }
+                        if(decreaseCooldown && ticks % 100 == 0) {
+                            decreaseAbilityCooldown(stack, player);
                         }
                     } else { //Tick cooldown even if ability switched off
-                        if(stack.getOrDefault(ModDataComponents.COOLDOWN, 0) > 0) {
-                            BackpackWrapper wrapper;
-                            if(ticks % 100 == 0) {
-                                wrapper = AttachmentUtils.getBackpackWrapper(player, stack, AttachmentUtils.NO_ITEMS.get());
-                                if(wrapper == null) return; //Carpet mod fix
-                                int cooldown = wrapper.getCooldown();
-                                if(player.level().isClientSide()) return;
-                                if(cooldown - 100 < 0) {
-                                    wrapper.setCooldown(0);
-                                } else {
-                                    wrapper.setCooldown(cooldown - 100);
-                                }
-                            }
+                        if(ticks % 100 == 0) {
+                            decreaseAbilityCooldown(stack, player);
                         }
                     }
                 }
@@ -850,5 +893,14 @@ public class BackpackWrapper {
                 }
             }
         }
+    }
+
+    private static void decreaseAbilityCooldown(ItemStack stack, Player player) {
+        if(player.level().isClientSide() || stack.getOrDefault(ModDataComponents.COOLDOWN, 0) <= 0) {
+            return;
+        }
+        BackpackWrapper wrapper = AttachmentUtils.getBackpackWrapper(player, stack, AttachmentUtils.NO_ITEMS.get());
+        if(wrapper == null) return; //Carpet mod fix
+        wrapper.setCooldown(Math.max(0, wrapper.getCooldown() - 100));
     }
 }

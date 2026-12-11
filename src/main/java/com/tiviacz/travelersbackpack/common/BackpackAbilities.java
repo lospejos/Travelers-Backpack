@@ -1,6 +1,7 @@
 package com.tiviacz.travelersbackpack.common;
 
 import com.google.common.collect.ArrayListMultimap;
+import com.google.common.collect.ImmutableListMultimap;
 import com.google.common.collect.Multimap;
 import com.tiviacz.travelersbackpack.TravelersBackpack;
 import com.tiviacz.travelersbackpack.attachment.AttachmentUtils;
@@ -137,6 +138,7 @@ public class BackpackAbilities {
 
             if(backpackItem == ModItems.ENDERMAN_TRAVELERS_BACKPACK) {
                 attributeAbility(player, false, Attributes.BLOCK_INTERACTION_RANGE, ENDERMAN_REACH_DISTANCE_MODIFIER);
+                attributeAbility(player, false, Attributes.ENTITY_INTERACTION_RANGE, ENDERMAN_REACH_DISTANCE_MODIFIER);
                 return false;
             }
 
@@ -227,6 +229,7 @@ public class BackpackAbilities {
 
         if(stack.getItem() == ModItems.ENDERMAN_TRAVELERS_BACKPACK) {
             attributeAbility(player, true, Attributes.BLOCK_INTERACTION_RANGE, ENDERMAN_REACH_DISTANCE_MODIFIER);
+            attributeAbility(player, true, Attributes.ENTITY_INTERACTION_RANGE, ENDERMAN_REACH_DISTANCE_MODIFIER);
         }
 
         if(stack.getItem() == ModItems.WARDEN_TRAVELERS_BACKPACK) {
@@ -288,6 +291,7 @@ public class BackpackAbilities {
         }
         if(backpack.getItem() == ModItems.ENDERMAN_TRAVELERS_BACKPACK) {
             multimap.put(Attributes.BLOCK_INTERACTION_RANGE, ENDERMAN_REACH_DISTANCE_MODIFIER);
+            multimap.put(Attributes.ENTITY_INTERACTION_RANGE, ENDERMAN_REACH_DISTANCE_MODIFIER);
             return multimap;
         }
         if(backpack.getItem() == ModItems.WARDEN_TRAVELERS_BACKPACK) {
@@ -322,6 +326,7 @@ public class BackpackAbilities {
         attributeAbility(player, true, Attributes.ARMOR, GOLD_ARMOR_MODIFIER);
 
         attributeAbility(player, true, Attributes.BLOCK_INTERACTION_RANGE, ENDERMAN_REACH_DISTANCE_MODIFIER);
+        attributeAbility(player, true, Attributes.ENTITY_INTERACTION_RANGE, ENDERMAN_REACH_DISTANCE_MODIFIER);
         attributeAbility(player, true, Attributes.MAX_HEALTH, WARDEN_MAX_HEALTH_MODIFIER);
         attributeAbility(player, true, Attributes.MOVEMENT_SPEED, FOX_MOVEMENT_SPEED_MODIFIER);
         attributeAbility(player, true, Attributes.LUCK, LUCK_MODIFIER);
@@ -670,7 +675,8 @@ public class BackpackAbilities {
         if((TravelersBackpackConfig.serverSpec.isLoaded() && !TravelersBackpackConfig.SERVER.backpackAbilities.enableBackpackAbilities.get()) || !BackpackAbilities.ALLOWED_ABILITIES.contains(item)) {
             return false;
         }
-        return AttachmentUtils.isWearingBackpack(player) && AttachmentUtils.getWearingBackpack(player).getItem() == item && AttachmentUtils.getWearingBackpack(player).getOrDefault(ModDataComponents.ABILITY_ENABLED, true);
+        ItemStack backpack = AttachmentUtils.getWearingBackpack(player);
+        return !backpack.isEmpty() && backpack.getItem() == item && backpack.getOrDefault(ModDataComponents.ABILITY_ENABLED, true);
     }
 
     public void addTimedMobEffect(Player player, Holder<MobEffect> effect, int minDuration, int maxDuration, int amplifier, boolean ambient, boolean showParticle, boolean showIcon) {
@@ -721,9 +727,10 @@ public class BackpackAbilities {
         return BACKPACK_EFFECTS;
     }
 
-    public static final List<Item> ALLOWED_ABILITIES = new ArrayList<>();
-    public static final Multimap<Item, BackpackEffect> BACKPACK_EFFECTS = ArrayListMultimap.create();
-    public static final Map<Item, Cooldown> COOLDOWNS = new HashMap<>();
+    //Replaced on config reload (#1653)
+    public static List<Item> ALLOWED_ABILITIES = List.of();
+    public static Multimap<Item, BackpackEffect> BACKPACK_EFFECTS = ImmutableListMultimap.of();
+    public static Map<Item, Cooldown> COOLDOWNS = Map.of();
 
     //All equipped backpack abilities
     public static List<Item> ITEM_ABILITIES_LIST = new ArrayList<>(List.of(

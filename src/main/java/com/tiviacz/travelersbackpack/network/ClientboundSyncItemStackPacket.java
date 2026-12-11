@@ -1,7 +1,8 @@
 package com.tiviacz.travelersbackpack.network;
 
 import com.tiviacz.travelersbackpack.TravelersBackpack;
-import com.tiviacz.travelersbackpack.inventory.menu.BackpackBaseMenu;
+import com.tiviacz.travelersbackpack.util.ItemStackUtils;
+import com.tiviacz.travelersbackpack.inventory.menu.AbstractBackpackMenu;
 import com.tiviacz.travelersbackpack.inventory.menu.BackpackItemMenu;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
@@ -16,6 +17,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.List;
+
 public record ClientboundSyncItemStackPacket(int entityId, int slot, Holder<Item> itemInstance,
                                              DataComponentMap map) implements CustomPacketPayload {
     public static final Identifier ID = Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "sync_itemstack");
@@ -23,33 +26,39 @@ public record ClientboundSyncItemStackPacket(int entityId, int slot, Holder<Item
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundSyncItemStackPacket> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.INT, ClientboundSyncItemStackPacket::entityId,
             ByteBufCodecs.INT, ClientboundSyncItemStackPacket::slot,
-            ByteBufCodecs.fromCodec(Item.CODEC), ClientboundSyncItemStackPacket::itemInstance,
-            ByteBufCodecs.fromCodecWithRegistries(DataComponentMap.CODEC), ClientboundSyncItemStackPacket::map,
+            Item.STREAM_CODEC, ClientboundSyncItemStackPacket::itemInstance,
+            ItemStackUtils.DATA_COMPONENT_MAP_STREAM_CODEC, ClientboundSyncItemStackPacket::map,
             ClientboundSyncItemStackPacket::new
     );
 
     public static void handle(ClientboundSyncItemStackPacket message, ClientPlayNetworking.Context ctx) {
         ctx.client().execute(() -> {
             Player player = (Player)Minecraft.getInstance().player.level().getEntity(message.entityId());
+            if(player == null) {
+                return;
+            }
 
             //Sync clientside wrapper if integration enabled (Wrapper created on the fly)
-            if(player != null && message.slot() == -1) {
-                if(player.containerMenu instanceof BackpackItemMenu menu) {
+            if(message.slot() == -1) {
+                if(player.containerMenu instanceof AbstractBackpackMenu menu && menu.getWrapper().getOpenContext().isEquipped()) {
                     ItemStack oldStack = menu.getWrapper().getBackpackStack().copy();
                     oldStack.applyComponents(message.map());
                     menu.getWrapper().setBackpackStack(oldStack);
-                    return;
                 }
                 return;
             }
 
-            if(player != null && player.getInventory().getNonEquipmentItems().get(message.slot()).is(message.itemInstance())) {
-                //Sync component changes on client
-                player.getInventory().getNonEquipmentItems().get(message.slot()).applyComponents(message.map());
+            List<ItemStack> items = player.getInventory().getNonEquipmentItems();
+            if(message.slot() < 0 || message.slot() >= items.size()) return;
 
-                //Update Item Backpack
-                if(player.containerMenu instanceof BackpackBaseMenu menu) {
-                    menu.getWrapper().setBackpackStack(player.getInventory().getNonEquipmentItems().get(message.slot()));
+            ItemStack backpack = items.get(message.slot());
+            if(backpack.is(message.itemInstance())) {
+                //Sync component changes on client
+                backpack.applyComponents(message.map());
+
+                //Update Item Backpack, only if menu of backpack from inventory is opened
+                if(player.containerMenu instanceof BackpackItemMenu menu && menu.getWrapper().getOpenContext().isItem()) {
+                    menu.getWrapper().setBackpackStack(backpack);
                 }
             }
         });

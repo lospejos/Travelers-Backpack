@@ -92,10 +92,10 @@ public class ScreenRenderHandler {
 
             if(!TravelersBackpackConfig.CLIENT.showBackpackIconInInventory.get()) return;
 
-            if(AttachmentUtils.isWearingBackpack(player)) {
+            ItemStack backpack = AttachmentUtils.getWearingBackpack(player);
+            if(!backpack.isEmpty()) {
                 if(TravelersBackpack.enableIntegration()) return;
 
-                ItemStack backpack = AttachmentUtils.getWearingBackpack(player);
                 if(highlighted) {
                     RenderHelper.renderSlotHighlightBack(guiGraphics, screen.leftPos + 77, screen.topPos + 62 - 18);
                 }
@@ -129,7 +129,7 @@ public class ScreenRenderHandler {
                         if(AttachmentUtils.getAttachment(player).get().hasBackpack() && TravelersBackpack.enableIntegration()) {
                             if(mouseButtonEvent.x() >= screen.leftPos + 77 && mouseButtonEvent.x() < screen.leftPos + 77 + 16 && mouseButtonEvent.y() >= screen.topPos + 62 - 18 && mouseButtonEvent.y() < screen.topPos + 62 - 18 + 16) {
                                 if(mouseButtonEvent.button() == InputConstants.MOUSE_BUTTON_LEFT) {
-                                    PacketDistributor.sendToServer(new ServerboundRetrieveBackpackPacket(AttachmentUtils.getAttachment(player).get().getBackpack().getItem().getDefaultInstance()));
+                                    PacketDistributor.sendToServer(ServerboundRetrieveBackpackPacket.INSTANCE);
                                     return true;
                                 }
                             }

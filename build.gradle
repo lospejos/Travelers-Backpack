@@ -73,6 +73,10 @@ dependencies {
 	//VinURL
 	compileOnly("maven.modrinth:vinurl:myqNwplT")
 
+	//ReplayMod & Flashback
+	compileOnly("maven.modrinth:replaymod:5LxshONI")
+	compileOnly("maven.modrinth:flashback:2obIELyD")
+
 	//Trinkets
 	implementation "maven.modrinth:trinkets-updated:GjCPLWaf"
 
@@ -89,8 +93,11 @@ dependencies {
 	//JEI
 	implementation ("maven.modrinth:jei:jlAcayIK")
 
+	//RRV
+	compileOnly("maven.modrinth:rrv:jvmQSYZ2")
+
 	//Polymorph
-	//compileOnly("maven.modrinth:polymorph:j4jPy88h")
+	implementation("maven.modrinth:polymorph_plus:QrDv5S9t")
 
 	//Comforts
 	//compileOnly ("maven.modrinth:comforts:vUdakIzK")
@@ -111,6 +118,10 @@ dependencies {
 	//Gravestones
 	compileOnly("maven.modrinth:pneumono_gravestones:aveMt5IP")
 	//compileOnly("maven.modrinth:pneumono_core:Y03YVYzM")
+
+	//Entity Model Features
+	implementation("maven.modrinth:4I1XuqiY:6sTHvJaV")
+	implementation("maven.modrinth:BVzZfTc1:2fuEG26n")
 }
 
 processResources {
