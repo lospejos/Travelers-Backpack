@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:stonecutter_upgrade"
+        "recipes": "travelersbackpack:stonecutter_upgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

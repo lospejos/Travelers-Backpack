@@ -18,6 +18,12 @@ repositories {
 }
 
 fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'travelersbackpack_gametest'
+		enableClientGameTests = true
+		eula = true
+	}
 	configureDataGeneration {
 		client = true
 	}
@@ -92,6 +98,7 @@ dependencies {
 
 	//JEI
 	implementation ("maven.modrinth:jei:IguZYyw8")
+	implementation("maven.modrinth:mezzconfig:2jLYB6UC")
 
 	//RRV
 	compileOnly("maven.modrinth:rrv:tejIDnls")

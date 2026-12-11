@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "travelersbackpack:anvil_upgrade"
+        "recipes": "travelersbackpack:anvil_upgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -2,7 +2,6 @@ package com.tiviacz.travelersbackpack.mixin;
 
 import com.tiviacz.travelersbackpack.client.screens.RadialToolsOverlay;
 import com.tiviacz.travelersbackpack.client.screens.ToolsScreen;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -14,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Hud.class)
 public class GuiMixin {
     @Inject(method = "extractCrosshair", at = @At("HEAD"), cancellable = true)
-    private void onExtractCrosshair(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void onExtractCrosshair(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
         if(Minecraft.getInstance().gui.screen() instanceof ToolsScreen && !RadialToolsOverlay.drawCrosshair) {
             ci.cancel();
         }

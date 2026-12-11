@@ -2,7 +2,8 @@ package com.tiviacz.travelersbackpack.commands;
 
 import net.minecraft.util.Prediction;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.suggestion.Suggestions;
@@ -13,6 +14,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.item.ItemStack;
 
@@ -22,8 +24,8 @@ import java.util.Arrays;
 import java.util.List;
 
 public class RestoreCommand {
-    private static final SuggestionProvider<CommandSourceStack> SUGGESTION_PROVIDER = (context, builder) -> {
-        File backpacksFolder = BackpackManager.getBackpackFolder(context.getSource().getLevel());
+    private static final SuggestionProvider<CommandSourceStack> SUGGESTION_PROVIDER = SuggestionProviders.serverOnly((server, context, builder) -> {
+        File backpacksFolder = BackpackManager.getBackpackFolder(server.overworld());
         if(backpacksFolder.listFiles() == null) return Suggestions.empty();
 
         List<String> backpackEntries = new ArrayList<>();
@@ -36,15 +38,15 @@ public class RestoreCommand {
         String remaining = builder.getRemainingLowerCase();
         backpackEntries.stream().filter(entry -> entry.toLowerCase().startsWith(remaining)).forEach(builder::suggest);
         return builder.buildFuture();
-    };
+    });
 
     public RestoreCommand(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext, Commands.CommandSelection commandSelection) {
-        LiteralArgumentBuilder<CommandSourceStack> tbCommand = Commands.literal("tb").requires(player -> player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER));
+        LiteralArgumentBuilder<CommandSourceStack> tbCommand = Commands.literal("tb").requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)));
 
         tbCommand.then(Commands.literal("restore")
                 .then(Commands.argument("target", EntityArgument.player())
-                        .then(Commands.argument("backpack_id", StringArgumentType.string()).suggests(SUGGESTION_PROVIDER)
-                                .executes(source -> restoreBackpack(source.getSource(), StringArgumentType.getString(source, "backpack_id"), EntityArgument.getPlayer(source, "target"))))));
+                        .then(Commands.argument("backpack_id", StringArgument.string()).suggests(SUGGESTION_PROVIDER)
+                                .executes(source -> restoreBackpack(source.getSource(), StringArgument.getString(source, "backpack_id"), EntityArgument.getPlayer(source, "target"))))));
 
         dispatcher.register(tbCommand);
     }

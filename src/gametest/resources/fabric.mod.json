@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "travelersbackpack_gametest",
+  "version": "1.0.0",
+  "name": "Traveler's Backpack game tests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["com.tiviacz.travelersbackpack.gametest.TravelersBackpackGameTest"]
+  },
+  "depends": {
+    "travelersbackpack": "*"
+  }
+}

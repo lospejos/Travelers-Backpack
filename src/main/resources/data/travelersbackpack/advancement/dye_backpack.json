@@ -17,7 +17,7 @@
     "dye_backpack": {
       "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "recipe_id": "travelersbackpack:standard_dyed"
+        "recipes": "travelersbackpack:standard_dyed"
       }
     }
   },
