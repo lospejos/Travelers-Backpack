@@ -41,13 +41,13 @@ public abstract class PlayerMixin extends LivingEntity {
         super(entityType, level);
     }
 
-    private static long nextBackpackCountCheck = 0;
+    private long nextBackpackCountCheck = 0;
     private static final int BACKPACK_COUNT_CHECK_COOLDOWN = 100;
 
     /**
      * Ability removal for attribute modifiers
      */
-    private static boolean checkAbilitiesForRemoval = true;
+    private boolean checkAbilitiesForRemoval = true;
 
     @Inject(at = @At(value = "TAIL"), method = "tick")
     private void abilityTick(CallbackInfo info) {

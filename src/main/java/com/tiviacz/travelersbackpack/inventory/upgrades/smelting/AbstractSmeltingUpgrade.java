@@ -256,6 +256,12 @@ public class AbstractSmeltingUpgrade<T> extends UpgradeBase<T> implements IEnabl
     }
 
     public void finishCooking() {
+        //Input could be removed while the menu was closed or between ticks, never produce output from nothing
+        if(getStack(SLOT_INPUT).isEmpty()) {
+            this.cachedRecipe = null;
+            stopCooking();
+            return;
+        }
         if(this.cachedRecipe == null) {
             this.cachedRecipe = this.quickCheck.getRecipeFor(new SingleRecipeInput(getStack(SLOT_INPUT)), this.serverLevel.get()).orElse(null);
         }
@@ -267,7 +273,7 @@ public class AbstractSmeltingUpgrade<T> extends UpgradeBase<T> implements IEnabl
             ItemStack resultSlot = getStack(SLOT_RESULT).copy();
 
             if(!resultSlot.isEmpty()) {
-                resultSlot.grow(1);
+                resultSlot.grow(result.getCount());
             } else {
                 resultSlot = result;
             }

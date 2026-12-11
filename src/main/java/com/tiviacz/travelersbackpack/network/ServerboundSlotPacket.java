@@ -29,8 +29,8 @@ public record ServerboundSlotPacket(int selectType, List<Integer> unsortables,
     );
     public static final StreamCodec<RegistryFriendlyByteBuf, ServerboundSlotPacket> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.INT, ServerboundSlotPacket::selectType,
-            ByteBufCodecs.INT.apply(ByteBufCodecs.list()), ServerboundSlotPacket::unsortables,
-            MEMORIZED_SLOT_CODEC.apply(ByteBufCodecs.list()), ServerboundSlotPacket::memorizedSlots,
+            ByteBufCodecs.INT.apply(ByteBufCodecs.list(1024)), ServerboundSlotPacket::unsortables,
+            MEMORIZED_SLOT_CODEC.apply(ByteBufCodecs.list(1024)), ServerboundSlotPacket::memorizedSlots,
             ServerboundSlotPacket::new
     );
 

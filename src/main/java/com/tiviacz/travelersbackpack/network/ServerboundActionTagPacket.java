@@ -77,7 +77,9 @@ public record ServerboundActionTagPacket(CompoundTag actionTag) implements Custo
                     ServerActions.sortBackpack(player, button, shiftPressed);
                 }
                 case SLEEPING_BAG -> {
-                    BlockPos pos = BlockPos.CODEC.parse(NbtOps.INSTANCE, actionTag.get("Arg0")).getOrThrow();
+                    if(actionTag.get("Arg0") == null) return;
+                    BlockPos pos = BlockPos.CODEC.parse(NbtOps.INSTANCE, actionTag.get("Arg0")).result().orElse(null);
+                    if(pos == null) return;
                     boolean isEquipped = actionTag.getBooleanOr("Arg1", false);
                     boolean isShiftPressed = actionTag.getBooleanOr("Arg2", false);
                     ServerActions.toggleSleepingBag(player, pos, isEquipped, isShiftPressed);
@@ -124,13 +126,14 @@ public record ServerboundActionTagPacket(CompoundTag actionTag) implements Custo
                 }
                 case SET_STACK -> {
                     int type = actionTag.getIntOr("Arg0", 0);
-                    ItemStack stack = ItemStack.OPTIONAL_CODEC.parse(NbtOps.INSTANCE, actionTag.getCompoundOrEmpty("Arg1")).getOrThrow();
+                    ItemStack stack = ItemStack.OPTIONAL_CODEC.parse(NbtOps.INSTANCE, actionTag.getCompoundOrEmpty("Arg1")).result().orElse(ItemStack.EMPTY);
                     int slot = actionTag.getIntOr("Arg2", -1);
                     ServerActions.setStack(player, type, stack, slot);
                 }
                 case ANVIL_NAME -> {
                     int slot = actionTag.getIntOr("Arg0", -1);
                     String name = actionTag.getStringOr("Arg1", "");
+                    if(name.length() > 50) return;
                     AnvilUpgrade.setName(player, slot, name);
                 }
             }

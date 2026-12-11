@@ -83,6 +83,7 @@ public class ServerActions {
                     player.setItemInHand(hand, remaining);
                 }
             } else {
+                if(slot < 0 || slot >= inv.getSlots()) return;
                 ItemStack currentTool = inv.getStackInSlot(slot).copy();
 
                 inv.setStackInSlot(slot, handStack.copy());
@@ -112,7 +113,7 @@ public class ServerActions {
         }
 
         ItemStack wearingBackpack = AttachmentUtils.getWearingBackpack(player);
-        if(wearingBackpack.isEmpty()) {
+        if(wearingBackpack.isEmpty() || !(player.getMainHandItem().getItem() instanceof TravelersBackpackItem)) {
             return false;
         }
 
@@ -144,6 +145,11 @@ public class ServerActions {
         Level level = player.level();
 
         if(level.isClientSide()) {
+            return false;
+        }
+
+        //Never consume an arbitrary held item
+        if(!(player.getMainHandItem().getItem() instanceof TravelersBackpackItem)) {
             return false;
         }
 
@@ -275,7 +281,8 @@ public class ServerActions {
             }
         } else {
             BackpackWrapper wrapper = AttachmentUtils.getBackpackWrapper(player, AttachmentUtils.UPGRADES_ONLY.get());
-            wrapper.getUpgradeManager().mappedUpgrades.get(slot).ifPresent(upgrade -> {
+            if(slot < 0 || slot >= wrapper.getUpgrades().getSlots()) return;
+            wrapper.getUpgradeManager().mappedUpgrades.getOrDefault(slot, Optional.empty()).ifPresent(upgrade -> {
                 if(upgrade instanceof IEnable enable) {
                     boolean isEnabled = enable.isEnabled(upgrade);
                     modifyUpgradeTab(wrapper, slot, !isEnabled, UPGRADE_ENABLED);
@@ -287,6 +294,7 @@ public class ServerActions {
     }
 
     public static void modifyUpgradeTab(BackpackWrapper wrapper, int slot, boolean open, int packetType) {
+        if(slot < 0 || slot >= wrapper.getUpgrades().getSlots()) return;
         ItemStack upgradeStack = wrapper.getUpgrades().getStackInSlot(slot);
         if(!upgradeStack.isEmpty()) {
             ItemStack updateStack = upgradeStack.copy();
@@ -318,8 +326,9 @@ public class ServerActions {
     public static void removeBackpackUpgrade(ServerPlayer player, int slot) {
         if(player.containerMenu instanceof BackpackBaseMenu menu) {
             BackpackWrapper wrapper = menu.getWrapper();
+            if(slot < 0 || slot >= wrapper.getUpgrades().getSlots()) return;
             if(!wrapper.getUpgrades().getStackInSlot(slot).isEmpty()) {
-                Optional<? extends UpgradeBase<?>> upgrade = wrapper.getUpgradeManager().mappedUpgrades.get(slot);
+                Optional<? extends UpgradeBase<?>> upgrade = wrapper.getUpgradeManager().mappedUpgrades.getOrDefault(slot, Optional.empty());
 
                 ItemStack upgradeStack = wrapper.getUpgrades().getStackInSlot(slot).copy();
                 upgradeStack.set(ModDataComponents.TAB_OPEN, false);
@@ -342,6 +351,7 @@ public class ServerActions {
         if(player.containerMenu instanceof BackpackBaseMenu menu) {
             wrapper = menu.getWrapper();
         }
+        if(wrapper == null) return;
 
         wrapper.setDataAndSync(ModDataComponents.ABILITY_ENABLED, sliderValue);
 
@@ -385,8 +395,17 @@ public class ServerActions {
 
     public static void toggleSleepingBag(Player player, BlockPos pos, boolean isEquipped, boolean isShiftPressed) {
         Level level = player.level();
+        //Never trust the client position: derive it from server state
+        if(isEquipped) {
+            if(!AttachmentUtils.isWearingBackpack(player)) return;
+            pos = player.blockPosition();
+        } else if(player.containerMenu instanceof BackpackBaseMenu baseMenu && baseMenu.getWrapper().getOpenContext().isBlockEntity()) {
+            pos = baseMenu.getWrapper().getBackpackPos();
+        } else {
+            return;
+        }
         if(isShiftPressed) {
-            if(player.containerMenu instanceof BackpackBaseMenu menu) {
+            if(player.containerMenu instanceof BackpackBaseMenu menu && menu.getWrapper().getSleepingBagColor() != -1) {
                 ItemStack sleepingBag = BackpackBlockEntity.getProperSleepingBag(menu.getWrapper().getSleepingBagColor()).getBlock().asItem().getDefaultInstance();
                 player.getInventory().placeItemBackInInventory(sleepingBag, Prediction.SERVER_ONLY);
                 menu.getWrapper().setSleepingBagColor(-1);
@@ -488,11 +507,12 @@ public class ServerActions {
                 if(index >= 0 && index < player.containerMenu.slots.size()) {
                     Slot slot = player.containerMenu.getSlot(index);
                     if(slot instanceof FilterSlotItemHandler filterSlot) {
-                        filterSlot.set(stack);
-                    }
-                    if(stack.isEmpty()) {
-                        player.containerMenu.getSlot(index).set(ItemStack.EMPTY);
-                        return;
+                        if(!filterSlot.mayPickup(player)) return;
+                        if(stack.isEmpty()) {
+                            filterSlot.set(ItemStack.EMPTY);
+                        } else if(filterSlot.mayPlace(stack)) {
+                            filterSlot.set(stack.copyWithCount(1));
+                        }
                     }
                 }
                 break;
@@ -537,6 +557,7 @@ public class ServerActions {
     public static void switchHoseMode(Player player, int mode) {
         ItemStack hose = player.getMainHandItem();
         if(hose.getItem() instanceof HoseItem) {
+            if(mode < HoseItem.SUCK_MODE || mode > HoseItem.DRINK_MODE) return;
             List<Integer> settings = hose.getOrDefault(ModDataComponents.HOSE_MODES, List.of(1, 1));
             hose.set(ModDataComponents.HOSE_MODES, List.of(mode, settings.get(1)));
         }
@@ -546,6 +567,7 @@ public class ServerActions {
     public static void toggleHoseTank(Player player, int tank) {
         ItemStack hose = player.getMainHandItem();
         if(hose.getItem() instanceof HoseItem) {
+            if(tank < 1 || tank > 2) return;
             List<Integer> settings = hose.getOrDefault(ModDataComponents.HOSE_MODES, List.of(1, 1));
             hose.set(ModDataComponents.HOSE_MODES, List.of(settings.get(0), tank));
         }

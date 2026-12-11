@@ -22,7 +22,7 @@ public record ServerboundFilterSettingsPacket(int slot, List<Integer> settings) 
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ServerboundFilterSettingsPacket> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.INT, ServerboundFilterSettingsPacket::slot,
-            ByteBufCodecs.INT.apply(ByteBufCodecs.list()), ServerboundFilterSettingsPacket::settings,
+            ByteBufCodecs.INT.apply(ByteBufCodecs.list(256)), ServerboundFilterSettingsPacket::settings,
             ServerboundFilterSettingsPacket::new
     );
 

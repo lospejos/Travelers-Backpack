@@ -2,6 +2,8 @@ package com.tiviacz.travelersbackpack.util;
 
 import java.net.URI;
 import java.net.http.HttpClient;
+import java.time.Duration;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.ArrayList;
@@ -10,15 +12,15 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class Supporters {
-    public static final List<String> SUPPORTERS_REFERENCE = new ArrayList<>();
-    public static final List<String> SUPPORTERS = new ArrayList<>();
+    public static final List<String> SUPPORTERS_REFERENCE = new CopyOnWriteArrayList<>();
+    public static final List<String> SUPPORTERS = new CopyOnWriteArrayList<>();
 
     public static void fetchSupporters() {
         getGistFileAsync().thenAccept(fetchedContents -> {
             if(fetchedContents.startsWith("Fail")) {
                 return;
             }
-            fetchedContents = fetchedContents.replace("\n", "");
+            fetchedContents = fetchedContents.replaceAll("\s", "");
             String[] names = fetchedContents.split(",");
             SUPPORTERS.clear();
             SUPPORTERS.addAll(Arrays.asList(names));
@@ -32,7 +34,7 @@ public class Supporters {
             if(fetchedContents.startsWith("Fail")) {
                 return;
             }
-            fetchedContents = fetchedContents.replace("\n", "");
+            fetchedContents = fetchedContents.replaceAll("\s", "");
             String[] names = fetchedContents.split(",");
             SUPPORTERS_REFERENCE.clear();
             SUPPORTERS_REFERENCE.addAll(Arrays.asList(names));
@@ -40,9 +42,10 @@ public class Supporters {
     }
 
     public static CompletableFuture<String> getGistFileAsync() {
-        HttpClient client = HttpClient.newHttpClient();
+        HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create("https://gist.githubusercontent.com/Tiviacz1337/b27d7acf7c50e5dbfb716608b31ebfe4/raw/Supporters"))
+                .timeout(Duration.ofSeconds(10))
                 .GET()
                 .build();
 
@@ -50,7 +53,8 @@ public class Supporters {
         return CompletableFuture.supplyAsync(() -> {
             try {
                 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-                return response.body(); // Return the content
+                //Never treat an error page as the supporters list
+                return response.statusCode() == 200 ? response.body() : "Fail";
             } catch(Exception e) {
                 //e.printStackTrace();
                 return "Fail"; // Return fail if error occurs

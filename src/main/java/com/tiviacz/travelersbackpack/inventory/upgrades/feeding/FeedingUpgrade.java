@@ -151,14 +151,21 @@ public class FeedingUpgrade extends FilterUpgradeBase<FeedingUpgrade, FeedingFil
     private boolean tryFeedingStack(Level level, int hungerLevel, Player player, Integer slot, ItemStack stack, ItemStackHandler backpackStorage) {
         if(isEdible(stack, player) && canEat(player, stack)) {
             ItemStack mainHandItem = player.getMainHandItem();
-            player.getInventory().getNonEquipmentItems().set(player.getInventory().getSelectedSlot(), stack);
+            int selectedSlot = player.getInventory().getSelectedSlot();
+            player.getInventory().getNonEquipmentItems().set(selectedSlot, stack);
 
             ItemStack singleItemCopy = stack.copy();
             singleItemCopy.setCount(1);
 
-            if(singleItemCopy.use(level, player, InteractionHand.MAIN_HAND) == InteractionResult.CONSUME) {
-                player.getInventory().getNonEquipmentItems().set(player.getInventory().getSelectedSlot(), mainHandItem);
+            InteractionResult useResult;
+            try {
+                useResult = singleItemCopy.use(level, player, InteractionHand.MAIN_HAND);
+            } finally {
+                //Always restore the real hand item, even if a modded item throws
+                player.getInventory().getNonEquipmentItems().set(selectedSlot, mainHandItem);
+            }
 
+            if(useResult == InteractionResult.CONSUME) {
                 stack.shrink(1);
                 backpackStorage.setStackInSlot(slot, stack);
 
@@ -174,7 +181,6 @@ public class FeedingUpgrade extends FilterUpgradeBase<FeedingUpgrade, FeedingFil
                 }
                 return true;
             }
-            player.getInventory().getNonEquipmentItems().set(player.getInventory().getSelectedSlot(), mainHandItem);
         }
         return false;
     }

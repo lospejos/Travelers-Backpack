@@ -219,7 +219,7 @@ public class HoseItem extends Item {
                     BlockPos placePos = clicked.getBlock() instanceof LiquidBlockContainer && fluid == Fluids.WATER ? pos : directionOffsetPos;
                     HoseEvent.Spill event = new HoseEvent.Spill(player, level, placePos, fluidStack.copy());
                     HoseEvent.Spill.EVENT.invoker().onSpill(event);
-                    if(tank.getFluidAmount() >= FluidConstants.BUCKET && !event.isCanceled() && this.emptyContents(fluidStack, player, level, placePos, hitResult)) {
+                    if(tank.getFluidAmount() >= FluidConstants.BUCKET && !event.isCanceled() && level.mayInteract(player, pos) && player.mayUseItemAt(directionOffsetPos, direction, stack) && this.emptyContents(fluidStack, player, level, placePos, hitResult)) {
                         //this.checkExtraContent(player, level, itemStack, placePos);
                         if(player instanceof ServerPlayer) {
                             CriteriaTriggers.PLACED_BLOCK.trigger((ServerPlayer)player, placePos, stack);

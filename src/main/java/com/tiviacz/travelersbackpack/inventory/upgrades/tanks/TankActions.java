@@ -24,7 +24,9 @@ public class TankActions {
     public static void fillTank(ServerPlayer player, boolean leftTank) {
         if(player.containerMenu instanceof BackpackBaseMenu menu) {
             BackpackWrapper wrapper = menu.getWrapper();
-            FluidTank tank = leftTank ? wrapper.getUpgradeManager().getUpgrade(TanksUpgrade.class).get().getLeftTank() : wrapper.getUpgradeManager().getUpgrade(TanksUpgrade.class).get().getRightTank();
+            var tanksUpgrade = wrapper.getUpgradeManager().getUpgrade(TanksUpgrade.class);
+            if(tanksUpgrade.isEmpty()) return;
+            FluidTank tank = leftTank ? tanksUpgrade.get().getLeftTank() : tanksUpgrade.get().getRightTank();
             ItemStack carried = menu.getCarried();
             AtomicBoolean handled = new AtomicBoolean(false);
             FluidUtil.getFluidStorageAtCursor(player, menu).ifPresent(fluidStorage -> {

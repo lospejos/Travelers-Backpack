@@ -124,6 +124,7 @@ public class RightClickHandler {
             }
 
             if(player.isShiftKeyDown() && player.getMainHandItem().getItem() == ModItems.BLANK_UPGRADE && level.getBlockEntity(pos) instanceof BackpackBlockEntity blockEntity) {
+                if(!level.mayInteract(player, pos)) return InteractionResult.FAIL;
                 NonNullList<ItemStack> list = NonNullList.create();
                 for(int i = 0; i < blockEntity.getWrapper().getStorage().getSlots(); i++) {
                     ItemStack stackInSlot = blockEntity.getWrapper().getStorage().getStackInSlot(i);
@@ -175,6 +176,7 @@ public class RightClickHandler {
                     if(player.getItemInHand(hand).getItem() instanceof BlockItem) {
                         return InteractionResult.PASS;
                     }
+                    if(!level.mayInteract(player, pos)) return InteractionResult.FAIL;
                     ItemStack backpack = new ItemStack(level.getBlockState(pos).getBlock(), 1).copy();
                     backpackBlockEntity.toItemStack(backpack);
                     Direction direction = level.getBlockState(pos).getValue(TravelersBackpackBlock.FACING);
@@ -191,6 +193,7 @@ public class RightClickHandler {
             //Quick Pick-Up
             if(level.getBlockEntity(pos) instanceof BackpackBlockEntity backpackBlockEntity) {
                 if(player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND && player.getMainHandItem().isEmpty()) {
+                    if(!level.mayInteract(player, pos)) return InteractionResult.FAIL;
                     ItemStack backpack = new ItemStack(level.getBlockState(pos).getBlock(), 1).copy();
                     backpackBlockEntity.toItemStack(backpack);
                     Direction direction = level.getBlockState(pos).getValue(TravelersBackpackBlock.FACING);
@@ -242,6 +245,9 @@ public class RightClickHandler {
                             InventoryHelper.iterate(storage, (slot, stack) -> {
                                 //Continue if found required stack
                                 if(ItemStack.isSameItemSameComponents(stack, itemStack)) {
+                                    ItemStack held = inventory.getItem(inventory.getSuitableHotbarSlot());
+                                    //Do not push an invalid item (e.g. another backpack) into backpack storage
+                                    if(!held.isEmpty() && !storage.isItemValid(slot, held)) return false;
                                     inventory.setSelectedSlot(inventory.getSuitableHotbarSlot());
                                     ItemStack pickResult = inventory.getSelectedItem();
                                     inventory.setItem(inventory.getSelectedSlot(), stack.copy());

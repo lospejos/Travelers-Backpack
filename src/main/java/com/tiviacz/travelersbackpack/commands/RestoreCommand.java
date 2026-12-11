@@ -53,7 +53,7 @@ public class RestoreCommand {
 
     public int restoreBackpack(CommandSourceStack source, String backpackID, ServerPlayer player) {
         ItemStack backpack = BackpackManager.getBackpack(player.level(), backpackID);
-        if(backpack == null) {
+        if(backpack == null || backpack.isEmpty()) {
             source.sendFailure(Component.literal("Backpack with ID " + backpackID + " not found"));
             return 0;
         }
