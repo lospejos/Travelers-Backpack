@@ -13,14 +13,14 @@ import com.tiviacz.travelersbackpack.fluids.EffectFluidRegistry;
 import com.tiviacz.travelersbackpack.handlers.*;
 import com.tiviacz.travelersbackpack.init.*;
 import com.tiviacz.travelersbackpack.util.Supporters;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ModConfigEvents;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.MinecraftServer;
-import net.neoforged.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.Nullable;
@@ -48,8 +48,8 @@ public class TravelersBackpack implements ModInitializer {
     @Override
     public void onInitialize() {
         ServerLifecycleEvents.SERVER_STARTING.register(server -> currentServer = server);
-        ConfigRegistry.INSTANCE.register(MODID, ModConfig.Type.SERVER, TravelersBackpackConfig.serverSpec);
-        ConfigRegistry.INSTANCE.register(MODID, ModConfig.Type.COMMON, TravelersBackpackConfig.commonSpec);
+        ConfigRegistry.INSTANCE.register(MODID, ModConfig.Type.SYNCED, TravelersBackpackConfig.serverSpec);
+        ConfigRegistry.INSTANCE.register(MODID, ModConfig.Type.LOCAL, TravelersBackpackConfig.commonSpec);
         ModConfigEvents.loading(TravelersBackpack.MODID).register(config -> {
             if(config.getSpec() == TravelersBackpackConfig.serverSpec) {
                 TravelersBackpackConfig.SERVER.reload();
