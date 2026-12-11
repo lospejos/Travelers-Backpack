@@ -287,11 +287,11 @@ public class TravelersBackpackClient implements ClientModInitializer {
     private static final FluidModel.Unbaked POTION_MODEL = new FluidModel.Unbaked(new Material(Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "block/potion_still")), new Material(Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "block/potion_flow")), null, null);
 
     public static void setupFluidRendering() {
-        FluidRenderingRegistry.register(ModFluids.POTION_STILL, ModFluids.POTION_FLOWING, POTION_MODEL);
+        FluidRenderingRegistry.register(ModFluids.POTION, ModFluids.POTION_FLOWING, POTION_MODEL);
 
-        FluidVariantAttributes.register(ModFluids.POTION_STILL, new PotionFluidVariantAttributeHandler());
+        FluidVariantAttributes.register(ModFluids.POTION, new PotionFluidVariantAttributeHandler());
         FluidVariantAttributes.register(ModFluids.POTION_FLOWING, new PotionFluidVariantAttributeHandler());
-        FluidVariantRendering.register(ModFluids.POTION_STILL, new PotionFluidVariantRenderHandler());
+        FluidVariantRendering.register(ModFluids.POTION, new PotionFluidVariantRenderHandler());
         FluidVariantRendering.register(ModFluids.POTION_FLOWING, new PotionFluidVariantRenderHandler());
     }
 
@@ -395,7 +395,7 @@ public class TravelersBackpackClient implements ClientModInitializer {
                 if(itemStack.getItem() instanceof TravelersBackpackItem) {
                     RenderInfo info = itemStack.getOrDefault(ModDataComponents.RENDER_INFO, RenderInfo.EMPTY);
                     FluidVariant variant = info.getLeftFluidStack().fluidVariant();
-                    if(variant.getFluid().isSame(Fluids.WATER)) {
+                    if(variant.getFluid() == Fluids.WATER) {
                         return 0xFF3F76E4;
                     }
                     return FluidVariantRendering.getColor(variant) | -16777216;
@@ -419,7 +419,7 @@ public class TravelersBackpackClient implements ClientModInitializer {
                 if(itemStack.getItem() instanceof TravelersBackpackItem) {
                     RenderInfo info = itemStack.getOrDefault(ModDataComponents.RENDER_INFO, RenderInfo.EMPTY);
                     FluidVariant variant = info.getRightFluidStack().fluidVariant();
-                    if(variant.getFluid().isSame(Fluids.WATER)) {
+                    if(variant.getFluid() == Fluids.WATER) {
                         return 0xFF3F76E4;
                     }
                     return FluidVariantRendering.getColor(variant) | -16777216;

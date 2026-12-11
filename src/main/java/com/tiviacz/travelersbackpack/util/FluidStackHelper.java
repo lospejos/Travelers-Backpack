@@ -20,7 +20,7 @@ public class FluidStackHelper {
         SoundEvent soundevent = FluidVariantAttributes.getEmptySound(fluidVariant); //.getFluidType().getSound(SoundActions.BUCKET_EMPTY);
 
         if(soundevent == null) {
-            soundevent = fluidVariant.getFluid().is(FluidTags.LAVA) ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY;
+            soundevent = fluidVariant.getFluid().defaultFluidState().is(FluidTags.LAVA) ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY;
         }
 
         return soundevent;
@@ -30,7 +30,7 @@ public class FluidStackHelper {
         SoundEvent soundevent = FluidVariantAttributes.getFillSound(fluidVariant);//fluid.getFluidType().getSound(SoundActions.BUCKET_FILL);
 
         if(soundevent == null) {
-            soundevent = fluidVariant.getFluid().is(FluidTags.LAVA) ? SoundEvents.BUCKET_FILL_LAVA : SoundEvents.BUCKET_FILL;
+            soundevent = fluidVariant.getFluid().defaultFluidState().is(FluidTags.LAVA) ? SoundEvents.BUCKET_FILL_LAVA : SoundEvents.BUCKET_FILL;
         }
 
         return soundevent;
@@ -46,9 +46,9 @@ public class FluidStackHelper {
                 potionTypeTag.putInt("PotionType", potionType);
                 patch.set(DataComponents.CUSTOM_DATA, CustomData.of(potionTypeTag));
             }
-            newVariant = FluidVariant.of(ModFluids.POTION_STILL, patch.build());
+            newVariant = FluidVariant.of(ModFluids.POTION, patch.build());
         } else {
-            newVariant = FluidVariant.of(ModFluids.POTION_STILL);
+            newVariant = FluidVariant.of(ModFluids.POTION);
         }
         return newVariant;
     }

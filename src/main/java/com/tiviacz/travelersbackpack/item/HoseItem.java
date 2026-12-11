@@ -268,7 +268,7 @@ public class HoseItem extends Item {
 
     public InteractionResult spillPotion(FluidTank tank, Level level, Player player) {
         //Try to splash potion in the world
-        if(tank.getFluid().fluidVariant().getFluid() == ModFluids.POTION_STILL) {
+        if(tank.getFluid().fluidVariant().getFluid() == ModFluids.POTION) {
             if(tank.getFluid().fluidVariant().getComponents().getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().contains("PotionType")) {
                 int potionType = tank.getFluid().fluidVariant().getComponents().get(DataComponents.CUSTOM_DATA).copyTag().getIntOr("PotionType", 0);
                 if(potionType == 1) {
@@ -306,7 +306,7 @@ public class HoseItem extends Item {
             boolean canPlaceFluidInsideBlock = blockState.isAir() || placeLiquid && (!shiftKeyDown || hitResult == null);
             if(!canPlaceFluidInsideBlock) {
                 return hitResult != null && this.emptyContents(fluidStack, user, level, hitResult.getBlockPos().relative(hitResult.getDirection()), null);
-            } else if(level.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos) && fluid.is(FluidTags.WATER)) {
+            } else if(level.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos) && fluid.defaultFluidState().is(FluidTags.WATER)) {
                 int x = pos.getX();
                 int y = pos.getY();
                 int z = pos.getZ();
@@ -319,7 +319,7 @@ public class HoseItem extends Item {
 
                 return true;
             } else if(block instanceof LiquidBlockContainer containerx && fluid == Fluids.WATER) {
-                containerx.placeLiquid(level, pos, blockState, flowingFluid.getSource(false));
+                containerx.placeLiquid(level, pos, blockState, flowingFluid.getSource());
                 this.playEmptySound(fluidStack, user, level, pos);
                 return true;
             } else {
@@ -363,7 +363,7 @@ public class HoseItem extends Item {
                         HoseEvent.Drink.EVENT.invoker().onDrink(event);
                         if(!event.isCanceled() && ServerActions.setFluidEffect(level, player, tank)) {
                             long drainAmount = event.getAmount();
-                            if(tank.getFluid().fluidVariant().getFluid() == ModFluids.POTION_STILL) {
+                            if(tank.getFluid().fluidVariant().getFluid() == ModFluids.POTION) {
                                 triggerAdvancement(player, ActionTypeTrigger.HOSE_DRINK_POTION);
                             }
                             triggerAdvancement(player, ActionTypeTrigger.HOSE_DRINK);

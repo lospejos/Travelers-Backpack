@@ -364,7 +364,7 @@ public class BackpackAbilities {
         if(backpackBlockEntity.getWrapper().getUpgradeManager().getUpgrade(TanksUpgrade.class).isPresent()) {
             TanksUpgrade tanksUpgrade = backpackBlockEntity.getWrapper().getUpgradeManager().getUpgrade(TanksUpgrade.class).get();
             if(!tanksUpgrade.getLeftTank().isEmpty() && !tanksUpgrade.getRightTank().isEmpty()) {
-                if(tanksUpgrade.getLeftTank().getFluid().fluidVariant().getFluid().isSame(Fluids.WATER) && tanksUpgrade.getRightTank().getFluid().fluidVariant().getFluid().isSame(Fluids.WATER)) {
+                if(tanksUpgrade.getLeftTank().getFluid().fluidVariant().getFluid() == Fluids.WATER && tanksUpgrade.getRightTank().getFluid().fluidVariant().getFluid() == Fluids.WATER) {
                     if(tanksUpgrade.getLeftTank().getFluidAmount() == tanksUpgrade.getLeftTank().getCapacity() && tanksUpgrade.getRightTank().getFluidAmount() == tanksUpgrade.getRightTank().getCapacity()) {
                         float f = backpackBlockEntity.getLevel().getRandom().nextFloat() * (float)Math.PI * 2.0F;
                         float f1 = backpackBlockEntity.getLevel().getRandom().nextFloat() * 0.5F + 0.5F;

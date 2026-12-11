@@ -257,7 +257,7 @@ public class TravelersBackpackBlock extends Block implements EntityBlock {
         if(level.getBlockEntity(pos) instanceof BackpackBlockEntity backpackBlockEntity) {
             backpackBlockEntity.getWrapper().getUpgradeManager().getUpgrade(TanksUpgrade.class).ifPresent(tanksUpgrade -> {
                 if(backpackBlockEntity.getWrapper().isAbilityEnabled()) {
-                    if((tanksUpgrade.getLeftTank().isEmpty() || (tanksUpgrade.getLeftTank().getFluid().fluidVariant().getFluid().isSame(Fluids.WATER) && tanksUpgrade.getLeftTank().getFluidAmount() < tanksUpgrade.getLeftTank().getCapacity())) || (tanksUpgrade.getRightTank().isEmpty() || (tanksUpgrade.getRightTank().getFluid().fluidVariant().getFluid().isSame(Fluids.WATER) && tanksUpgrade.getRightTank().getFluidAmount() < tanksUpgrade.getRightTank().getCapacity()))) {
+                    if((tanksUpgrade.getLeftTank().isEmpty() || (tanksUpgrade.getLeftTank().getFluid().fluidVariant().getFluid() == Fluids.WATER && tanksUpgrade.getLeftTank().getFluidAmount() < tanksUpgrade.getLeftTank().getCapacity())) || (tanksUpgrade.getRightTank().isEmpty() || (tanksUpgrade.getRightTank().getFluid().fluidVariant().getFluid() == Fluids.WATER && tanksUpgrade.getRightTank().getFluidAmount() < tanksUpgrade.getRightTank().getCapacity()))) {
                         if(this.removeWaterBreadthFirstSearch(level, pos, tanksUpgrade)) {
                             level.levelEvent(2001, pos, Block.getId(Blocks.WATER.defaultBlockState()));
                         }
@@ -286,10 +286,10 @@ public class TravelersBackpackBlock extends Block implements EntityBlock {
                 if(fluidstate.is(FluidTags.WATER)) {
                     if(blockstate.getBlock() instanceof BucketPickup && !((BucketPickup)blockstate.getBlock()).pickupBlock(null, level, blockpos1, blockstate).isEmpty()) {
                         ++i;
-                        if(tanksUpgrade.getLeftTank().isEmpty() || (tanksUpgrade.getLeftTank().getFluid().fluidVariant().getFluid().isSame(Fluids.WATER) && tanksUpgrade.getLeftTank().getFluidAmount() < tanksUpgrade.getLeftTank().getCapacity())) {
+                        if(tanksUpgrade.getLeftTank().isEmpty() || (tanksUpgrade.getLeftTank().getFluid().fluidVariant().getFluid() == Fluids.WATER && tanksUpgrade.getLeftTank().getFluidAmount() < tanksUpgrade.getLeftTank().getCapacity())) {
                             tanksUpgrade.getLeftTank().fill(new FluidVariantWrapper(FluidVariant.of(Fluids.WATER), FluidConstants.BUCKET), false);
                         } else {
-                            if(tanksUpgrade.getRightTank().isEmpty() || (tanksUpgrade.getRightTank().getFluid().fluidVariant().getFluid().isSame(Fluids.WATER) && tanksUpgrade.getRightTank().getFluidAmount() < tanksUpgrade.getRightTank().getCapacity())) {
+                            if(tanksUpgrade.getRightTank().isEmpty() || (tanksUpgrade.getRightTank().getFluid().fluidVariant().getFluid() == Fluids.WATER && tanksUpgrade.getRightTank().getFluidAmount() < tanksUpgrade.getRightTank().getCapacity())) {
                                 tanksUpgrade.getRightTank().fill(new FluidVariantWrapper(FluidVariant.of(Fluids.WATER), FluidConstants.BUCKET), false);
                             }
                         }

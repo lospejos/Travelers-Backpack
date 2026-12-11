@@ -105,7 +105,7 @@ public class TankActions {
     }
 
     public static ItemStack tryFillPotion(ItemStack carried, FluidTank tank, ServerPlayer player, boolean simulate) {
-        if(tank.getFluid().fluidVariant().getFluid() == ModFluids.POTION_STILL && tank.getFluidAmount() >= FluidConstants.BOTTLE) {
+        if(tank.getFluid().fluidVariant().getFluid() == ModFluids.POTION && tank.getFluidAmount() >= FluidConstants.BOTTLE) {
             ItemStack filledPotion = FluidStackHelper.getItemStackFromFluidStack(tank.getFluid().fluidVariant());
             if(simulate) {
                 return filledPotion; //Return for simulate to check if it's possible to fill the bottle

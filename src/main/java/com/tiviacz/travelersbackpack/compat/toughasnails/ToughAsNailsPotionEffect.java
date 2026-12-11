@@ -2,7 +2,7 @@ package com.tiviacz.travelersbackpack.compat.toughasnails;
 
 /*public class ToughAsNailsPotionEffect extends EffectFluid {
     public ToughAsNailsPotionEffect() {
-        super("toughasnails:potion", ModFluids.POTION_STILL, FluidConstants.BOTTLE);
+        super("toughasnails:potion", ModFluids.POTION, FluidConstants.BOTTLE);
     }
 
     @Override

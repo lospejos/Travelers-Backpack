@@ -45,7 +45,7 @@ public class EffectFluidRegistry {
 
         WATER_EFFECT = new WaterEffect();
         LAVA_EFFECT = new LavaEffect();
-        POTION_EFFECT = new PotionEffect("travelersbackpack:potion", ModFluids.POTION_STILL);
+        POTION_EFFECT = new PotionEffect("travelersbackpack:potion", ModFluids.POTION);
         MILK_EFFECT = new MilkEffect();
 
         if(TravelersBackpack.toughasnailsLoaded) {
