@@ -302,7 +302,7 @@ public class HoseItem extends Item {
             Block block = blockState.getBlock();
             boolean mayReplace = blockState.canBeReplaced(fluid);
             boolean shiftKeyDown = user != null && user.isShiftKeyDown();
-            boolean placeLiquid = mayReplace || block instanceof LiquidBlockContainer container && container.canPlaceLiquid(user, level, pos, blockState, fluid);
+            boolean placeLiquid = mayReplace || block instanceof LiquidBlockContainer container && container.canPlaceLiquid(user, level, pos, blockState, flowingFluid.getSource());
             boolean canPlaceFluidInsideBlock = blockState.isAir() || placeLiquid && (!shiftKeyDown || hitResult == null);
             if(!canPlaceFluidInsideBlock) {
                 return hitResult != null && this.emptyContents(fluidStack, user, level, hitResult.getBlockPos().relative(hitResult.getDirection()), null);

@@ -162,7 +162,7 @@ public class StonecutterWidget extends UpgradeWidgetBase<StonecutterUpgrade> {
                     double xx = event.x() - (xo + posIndex % 4 * 16);
                     double yy = event.y() - (yo + posIndex / 4 * 18);
                     if(xx >= 0.0 && yy >= 0.0 && xx < 16.0 && yy < 18.0 && this.upgrade.clickMenuButton(this.screen.getScreenPlayer(), index)) {
-                        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_STONECUTTER_SELECT_RECIPE, 1.0F));
+                        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_STONECUTTER_SELECT_RECIPE, 1.0F, 1.0F));
                         Minecraft.getInstance().gameMode.handleInventoryButtonClick(this.screen.getMenu().containerId, index);
                         return true;
                     }

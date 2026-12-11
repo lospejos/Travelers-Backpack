@@ -307,7 +307,7 @@ public class BackpackBlockEntity extends BlockEntity implements MenuProvider, Re
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider pRegistries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider pRegistries) {
         CompoundTag tag = this.saveWithoutMetadata(pRegistries);
         tag.putInt(SETTINGS_USER, this.settingsUser);
         return tag;

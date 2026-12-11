@@ -17,7 +17,6 @@ import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.dispenser.ShulkerBoxDispenseBehavior;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
@@ -457,8 +456,4 @@ public class TravelersBackpackBlock extends Block implements EntityBlock {
 
     //Fabric
 
-    public static void registerDispenserBehaviour() {
-        BuiltInRegistries.ITEM.stream().filter(item -> item instanceof TravelersBackpackItem)
-                .forEach(item -> DispenserBlock.registerBehavior(item, new ShulkerBoxDispenseBehavior()));
-    }
 }

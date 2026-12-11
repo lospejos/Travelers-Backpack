@@ -75,7 +75,7 @@ public class AnvilWidget extends UpgradeWidgetBase<AnvilUpgrade> {
 
             this.nameBox.setX(pos.x() + nameField.pos().x() + 3);
             this.nameBox.setY(pos.y() + nameField.pos().y() + 4);
-            this.nameBox.extractRenderState(guiGraphics, mouseX, mouseY, 0.0F);
+            this.nameBox.extractRenderState(guiGraphics);
 
             renderCost(guiGraphics);
         }

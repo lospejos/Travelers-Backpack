@@ -78,7 +78,6 @@ public class TravelersBackpack implements ModInitializer {
         RightClickHandler.registerListeners();
         SleepHandler.registerListener();
         registerDeathHandler();
-        TravelersBackpackBlock.registerDispenserBehaviour();
         TickHandler.register();
 
         RecipeSynchronization.synchronizeRecipeSerializer(ModRecipeSerializers.BACKPACK_SHAPED);

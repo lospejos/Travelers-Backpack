@@ -8,6 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import com.tiviacz.travelersbackpack.util.DyeColors;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.attribute.BedRule;
 import net.minecraft.world.attribute.EnvironmentAttributes;
@@ -81,7 +82,7 @@ public class SleepingBagBlock extends BedBlock implements EntityBlock {
                 .noOcclusion()
                 .ignitedByLava()
                 .pushReaction(PushReaction.POPPED)
-                .mapColor(state -> state.getValue(PART) == BedPart.FOOT ? color.getMapColor() : MapColor.WOOL));
+                .mapColor(state -> state.getValue(PART) == BedPart.FOOT ? DyeColors.getMapColor(color) : MapColor.WOOL));
         this.registerDefaultState(this.stateDefinition.any().setValue(PART, BedPart.FOOT).setValue(OCCUPIED, Boolean.FALSE).setValue(CAN_DROP, Boolean.TRUE));
     }
 

@@ -15,6 +15,7 @@ import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.*;
 
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -46,7 +47,7 @@ public class TankActions {
                     SoundEvent fluidSound = tank.isEmpty() ? SoundEvents.BUCKET_FILL : FluidTypeHelper.getSound(tank.getFluid().fluidVariant(), FluidTypeHelper.BUCKET_FILL);
 
                     if(carried.getItem() instanceof BucketItem) {
-                        Item fullBucket = tank.getFluid().fluidVariant().getFluid().getBucket();
+                        Item fullBucket = BuiltInRegistries.ITEM.getValueOrThrow(tank.getFluid().fluidVariant().getFluid().getBucket());
                         long result = FluidUtil.tryFillBucketAtCursor(tank, wrapper.getBackpackTankCapacity(), fluidStorage, true);
                         if(result > 0) {
                             if(carriedCopy.getCount() > 0) {

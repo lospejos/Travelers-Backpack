@@ -6,6 +6,7 @@ import com.tiviacz.travelersbackpack.inventory.FluidVariantWrapper;
 import io.netty.buffer.ByteBuf;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.material.Fluids;
@@ -18,7 +19,7 @@ public record RenderInfo(CompoundTag compoundTag) {
             ).apply(instance, RenderInfo::new)
     );
     public static final StreamCodec<ByteBuf, RenderInfo> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.fromCodec(CompoundTag.CODEC), RenderInfo::compoundTag, RenderInfo::new
+            ByteBufCodecs.fromCodec(CompoundTag.CODEC, () -> NbtAccounter.create(2097152L)), RenderInfo::compoundTag, RenderInfo::new
     );
 
     public static final String LEFT_TANK = "LeftTank";

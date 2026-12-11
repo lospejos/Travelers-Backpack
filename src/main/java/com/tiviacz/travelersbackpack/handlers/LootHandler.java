@@ -6,6 +6,7 @@ import com.tiviacz.travelersbackpack.init.ModDataComponents;
 import com.tiviacz.travelersbackpack.init.ModItems;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.core.component.DataComponents;
+import com.tiviacz.travelersbackpack.util.DyeColors;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.DyedItemColor;
@@ -96,7 +97,7 @@ public class LootHandler {
                     .setWeight(33)
                     .apply(SetComponentsFunction.setComponent(
                             DataComponents.DYED_COLOR,
-                            new DyedItemColor(dyeColor.getTextureDiffuseColor())
+                            new DyedItemColor(DyeColors.getTextureDiffuseColor(dyeColor))
                     ))
                     .apply(SetComponentsFunction.setComponent(
                             ModDataComponents.RENDER_INFO,

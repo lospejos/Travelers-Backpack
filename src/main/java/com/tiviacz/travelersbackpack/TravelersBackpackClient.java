@@ -37,7 +37,6 @@ import net.fabricmc.fabric.api.client.model.loading.v1.*;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
@@ -50,7 +49,17 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.color.item.ItemTintSources;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.core.Registry;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -82,6 +91,15 @@ import java.util.List;
 public class TravelersBackpackClient implements ClientModInitializer {
     public static boolean entityModelFeaturesLoaded;
 
+    //26.4: client registries replaced MenuScreens.register / ID_MAPPER / EntityRendererRegistry
+    private static <T extends AbstractContainerMenu, U extends Screen & MenuAccess<T>> void registerScreen(MenuType<? extends T> type, MenuScreens.ScreenConstructor<T, U> constructor) {
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(type), constructor);
+    }
+
+    private static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, path);
+    }
+
     @Override
     public void onInitializeClient() {
         //Register client config
@@ -89,9 +107,9 @@ public class TravelersBackpackClient implements ClientModInitializer {
         ConfigScreenFactoryRegistry.INSTANCE.register(TravelersBackpack.MODID, ConfigurationScreen::new);
 
         //Handled Screens
-        MenuScreens.register(ModScreenHandlerTypes.BACKPACK_MENU, BackpackScreen::new);
-        MenuScreens.register(ModScreenHandlerTypes.BACKPACK_BLOCK_MENU, BackpackScreen::new);
-        MenuScreens.register(ModScreenHandlerTypes.BACKPACK_SETTINGS_MENU, BackpackSettingsScreen::new);
+        registerScreen(ModScreenHandlerTypes.BACKPACK_MENU, BackpackScreen::new);
+        registerScreen(ModScreenHandlerTypes.BACKPACK_BLOCK_MENU, BackpackScreen::new);
+        registerScreen(ModScreenHandlerTypes.BACKPACK_SETTINGS_MENU, BackpackSettingsScreen::new);
 
         //Feature renderers
         registerFeatureRenderers();
@@ -198,7 +216,7 @@ public class TravelersBackpackClient implements ClientModInitializer {
             pluginContext.addModel(BACKPACK_WOLF_NOSE_KEY, SimpleUnbakedExtraModel.blockStateModel(BACKPACK_WOLF_NOSE));
         });
 
-        ItemModels.ID_MAPPER.put(Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "backpack"), BackpackItemModel.Unbaked.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, id("backpack"), BackpackItemModel.Unbaked.MAP_CODEC);
     }
 
     public static void registerBlockColorProvider() {
@@ -254,13 +272,14 @@ public class TravelersBackpackClient implements ClientModInitializer {
     }
 
     public static void registerItemColorProvider() {
-        ItemTintSources.ID_MAPPER.put(Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "backpack_dye"), BackpackTintSources.BackpackItemTintSource.MAP_CODEC);
-        ItemTintSources.ID_MAPPER.put(Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "left_fluid"), BackpackTintSources.LeftFluidItemTintSource.MAP_CODEC);
-        ItemTintSources.ID_MAPPER.put(Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "right_fluid"), BackpackTintSources.RightFluidItemTintSource.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, id("backpack_dye"), BackpackTintSources.BackpackItemTintSource.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, id("left_fluid"), BackpackTintSources.LeftFluidItemTintSource.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, id("right_fluid"), BackpackTintSources.RightFluidItemTintSource.MAP_CODEC);
     }
 
     public static void registerBackpackItemEntityRenderer() {
-        EntityRendererRegistry.register(ModItems.BACKPACK_ITEM_ENTITY, ItemEntityRenderer::new);
+        EntityRendererProvider<ItemEntity> provider = ItemEntityRenderer::new;
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ModItems.BACKPACK_ITEM_ENTITY), provider);
     }
 
     public static void registerSpecialRenderers() {
@@ -281,18 +300,16 @@ public class TravelersBackpackClient implements ClientModInitializer {
     }
 
     public static void registerHudOverlay() {
-        HudElementRegistry.attachElementBefore(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "overlay"), HudOverlay::renderOverlay);
+        HudElementRegistry.attachElementBefore(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "overlay"), graphics -> HudOverlay.renderOverlay(graphics, Minecraft.getInstance().getDeltaTracker()));
     }
 
     private static final FluidModel.Unbaked POTION_MODEL = new FluidModel.Unbaked(new Material(Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "block/potion_still")), new Material(Identifier.fromNamespaceAndPath(TravelersBackpack.MODID, "block/potion_flow")), null, null);
 
     public static void setupFluidRendering() {
-        FluidRenderingRegistry.register(ModFluids.POTION, ModFluids.POTION_FLOWING, POTION_MODEL);
+        FluidRenderingRegistry.register(ModFluids.POTION, POTION_MODEL);
 
         FluidVariantAttributes.register(ModFluids.POTION, new PotionFluidVariantAttributeHandler());
-        FluidVariantAttributes.register(ModFluids.POTION_FLOWING, new PotionFluidVariantAttributeHandler());
         FluidVariantRendering.register(ModFluids.POTION, new PotionFluidVariantRenderHandler());
-        FluidVariantRendering.register(ModFluids.POTION_FLOWING, new PotionFluidVariantRenderHandler());
     }
 
     public static void registerTooltipComponent() {

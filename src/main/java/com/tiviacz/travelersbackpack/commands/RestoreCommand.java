@@ -10,7 +10,6 @@ import com.tiviacz.travelersbackpack.common.BackpackManager;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -34,7 +33,9 @@ public class RestoreCommand {
 
             backpackEntries.addAll(Arrays.stream(file.listFiles()).collect(ArrayList::new, (list, backpack) -> list.add(backpack.getName()), List::addAll));
         }
-        return SharedSuggestionProvider.suggest(backpackEntries.stream(), builder);
+        String remaining = builder.getRemainingLowerCase();
+        backpackEntries.stream().filter(entry -> entry.toLowerCase().startsWith(remaining)).forEach(builder::suggest);
+        return builder.buildFuture();
     };
 
     public RestoreCommand(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext, Commands.CommandSelection commandSelection) {
